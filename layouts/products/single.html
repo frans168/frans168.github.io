@@ -1,17 +1,23 @@
 {{ define "content" }}
 {{- $p := . -}}
+{{- $img := partial "catalog/image-src.html" .Params.image -}}
 <article class="catalog-detail-wrap">
   {{ partial "catalog/breadcrumb.html" (dict "ctx" .) }}
   <div class="catalog-detail">
     <div class="catalog-gallery">
-      {{- with .Params.image }}
+      {{- with $img }}
       <img id="catalog-main-img" class="catalog-gallery__main" src="{{ . }}" alt="{{ $p.Title }}" width="960" height="720">
       {{- else }}
-      <div id="catalog-main-img" class="catalog-gallery__main catalog-card__placeholder">{{ substr .Title 0 1 }}</div>
+      <div id="catalog-main-img" class="catalog-gallery__placeholder" aria-label="{{ $p.Title }} image placeholder">{{ substr .Title 0 1 }}</div>
       {{- end }}
-      {{- with .Params.gallery }}
+      {{- $gallery := slice -}}
+      {{- range .Params.gallery -}}
+        {{- $g := partial "catalog/image-src.html" . -}}
+        {{- if $g }}{{- $gallery = $gallery | append $g -}}{{- end -}}
+      {{- end -}}
+      {{- if and $img (gt (len $gallery) 1) }}
       <div class="catalog-gallery__thumbs">
-        {{- range . }}
+        {{- range $gallery }}
         <button type="button" class="catalog-gallery__thumb" data-src="{{ . }}" data-target="#catalog-main-img" aria-label="View image">
           <img src="{{ . }}" alt="" loading="lazy" width="120" height="90">
         </button>
@@ -26,7 +32,7 @@
       {{- if or $cats $sups }}
       <div class="catalog-detail__chips">
         {{- range $cats }}<a class="catalog-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
-        {{- range $sups }}<span class="catalog-chip catalog-chip--supplier">{{ .LinkTitle }}</span>{{ end -}}
+        {{- range $sups }}<a class="catalog-chip catalog-chip--supplier" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
       </div>
       {{- end }}
       {{- with .Summary | plainify }}

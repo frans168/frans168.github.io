@@ -1,3 +1,10 @@
+// Header: full-width bar with the brand anchored to the left edge
+.navigation {
+  max-width: none;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
 // Catalog: product grid, cards, facet sidebar, pagination, detail, about, contact
 
 .catalog,
@@ -50,9 +57,40 @@
 }
 
 .catalog-side__title {
+  display: block;
   margin: 0 0 0.8rem;
   font-size: 1.8rem;
   line-height: 2.2rem;
+  cursor: default;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .catalog-side__details:not([open]) .catalog-side__title {
+    margin-bottom: 0;
+  }
+
+  .catalog-side__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+
+    &::after {
+      content: "Hide";
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: $gray-600;
+    }
+  }
+
+  .catalog-side__details:not([open]) .catalog-side__title::after {
+    content: "Show";
+  }
 }
 
 .catalog-side__list {
@@ -217,6 +255,12 @@
   padding-top: 0.4rem;
 }
 
+@media only screen and (max-width: 768px) {
+  .catalog-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .catalog-chip {
   display: inline-block;
   padding: 0.1rem 0.8rem;
@@ -377,15 +421,25 @@
 .catalog-gallery__main {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: $gray-200;
   border-radius: 1rem;
 }
 
-div.catalog-gallery__main {
+.catalog-gallery__placeholder {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   font-size: 4.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: $gray-600;
+  background: $gray-200;
+  border-radius: 1rem;
 }
 
 .catalog-gallery__thumbs {
@@ -620,9 +674,14 @@ div.catalog-gallery__main {
   .catalog-card__media,
   .catalog-card__placeholder,
   .catalog-gallery__main,
+  .catalog-gallery__placeholder,
   .catalog-gallery__thumb {
     background: $alt-bg-color-dark;
     color: $gray-300;
+  }
+
+  .catalog-side__title::after {
+    color: $gray-400;
   }
 
   .catalog-specs th,

@@ -3,7 +3,7 @@ title: "About Us"
 layout: "about"
 ---
 
-<!-- TODO: 替换为真实公司介绍 -->
+<!-- TODO: Replace with the real company introduction -->
 
 Haite Electronics is a supplier of electronic components and lighting products, serving customers worldwide.
 

@@ -5,22 +5,24 @@
 {{- $tax := index site.Taxonomies $facet -}}
 {{- if $tax }}
 <nav class="catalog-side" aria-label="{{ $heading }}">
-  <h2 class="catalog-side__title">{{ $heading }}</h2>
-  <ul class="catalog-side__list">
-    <li>
-      <a class="catalog-side__item{{ if eq $active "" }} is-active{{ end }}" href="{{ $allURL }}"{{ if eq $active "" }} aria-current="page"{{ end }}>
-        <span>All products</span>
-        <span class="catalog-side__count">{{ len (where site.RegularPages "Section" "products") }}</span>
-      </a>
-    </li>
-    {{- range $tax.ByCount }}
-    <li>
-      <a class="catalog-side__item{{ if eq .Page.Title $active }} is-active{{ end }}" href="{{ .Page.RelPermalink }}"{{ if eq .Page.Title $active }} aria-current="page"{{ end }}>
-        <span>{{ .Page.LinkTitle }}</span>
-        <span class="catalog-side__count">{{ .Count }}</span>
-      </a>
-    </li>
-    {{- end }}
-  </ul>
+  <details class="catalog-side__details" open>
+    <summary class="catalog-side__title">{{ $heading }}</summary>
+    <ul class="catalog-side__list">
+      <li>
+        <a class="catalog-side__item{{ if eq $active "" }} is-active{{ end }}" href="{{ $allURL }}"{{ if eq $active "" }} aria-current="page"{{ end }}>
+          <span>All products</span>
+          <span class="catalog-side__count">{{ len (where site.RegularPages "Section" "products") }}</span>
+        </a>
+      </li>
+      {{- range $tax.ByCount }}
+      <li>
+        <a class="catalog-side__item{{ if eq .Page.Title $active }} is-active{{ end }}" href="{{ .Page.RelPermalink }}"{{ if eq .Page.Title $active }} aria-current="page"{{ end }}>
+          <span>{{ .Page.LinkTitle }}</span>
+          <span class="catalog-side__count">{{ .Count }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </details>
 </nav>
 {{- end }}

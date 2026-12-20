@@ -2,15 +2,39 @@
 {{- $contact := site.Params.contact | default dict -}}
 {{- $idx := slice -}}
 {{- range $items -}}
+  {{- $cats := .GetTerms "categories" -}}
+  {{- $sups := .GetTerms "suppliers" -}}
+  {{- $cat := "" -}}
+  {{- $catURL := "" -}}
+  {{- range first 1 $cats -}}
+    {{- $cat = .LinkTitle -}}
+    {{- $catURL = .RelPermalink -}}
+  {{- end -}}
+  {{- $sup := "" -}}
+  {{- $supURL := "" -}}
+  {{- range first 1 $sups -}}
+    {{- $sup = .LinkTitle -}}
+    {{- $supURL = .RelPermalink -}}
+  {{- end -}}
+  {{- $tgRaw := .Params.telegram | default $contact.telegram | default "" -}}
+  {{- $tg := $tgRaw | replaceRE `^https?://t\.me/` "" | replaceRE `^@` "" | replaceRE `[/?#].*$` "" | strings.TrimSpace -}}
+  {{- $waRaw := .Params.whatsapp | default $contact.whatsapp | default "" -}}
+  {{- $wa := $waRaw | replaceRE `[^0-9]` "" | replaceRE `^00` "" -}}
+  {{- $img := partial "catalog/image-src.html" .Params.image -}}
   {{- $idx = $idx | append (dict
     "t" .Title
     "u" .RelPermalink
+    "p" .Permalink
     "s" (.Summary | plainify | default "")
-    "i" (.Params.image | default "")
-    "c" (delimit (.Params.categories | default slice) ", ")
-    "m" (delimit (.Params.suppliers | default slice) ", ")) -}}
+    "i" $img
+    "c" $cat
+    "cu" $catURL
+    "m" $sup
+    "mu" $supURL
+    "tg" $tg
+    "wa" $wa) -}}
 {{- end -}}
 <div class="catalog-search">
   <input id="catalog-search" type="search" placeholder="Search products…" autocomplete="off" aria-label="Search products" hidden>
 </div>
-<script type="application/json" id="catalog-index">{{ dict "contact" (dict "telegram" ($contact.telegram | default "") "whatsapp" ($contact.whatsapp | default "")) "items" $idx | jsonify | safeJS }}</script>
+<script type="application/json" id="catalog-index">{{ dict "items" $idx | jsonify | safeJS }}</script>

@@ -1,5 +1,5 @@
 {{- $p := .page -}}
-{{- $img := $p.Params.image -}}
+{{- $img := partial "catalog/image-src.html" $p.Params.image -}}
 <article class="catalog-card">
   <a class="catalog-card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{- with $img -}}
@@ -18,7 +18,7 @@
     {{- if or $cats $sups }}
     <div class="catalog-card__chips">
       {{- range first 1 $cats }}<a class="catalog-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
-      {{- range first 1 $sups }}<span class="catalog-chip catalog-chip--supplier">{{ .LinkTitle }}</span>{{ end -}}
+      {{- range first 1 $sups }}<a class="catalog-chip catalog-chip--supplier" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
     </div>
     {{- end }}
     <div class="catalog-card__actions">

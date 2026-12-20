@@ -1,6 +1,5 @@
 {{- $pag := .pag -}}
 {{- $total := $pag.TotalPages -}}
-{{- if gt $total 1 }}
 <nav class="catalog-pager" aria-label="Pagination">
   {{- if $pag.HasPrev }}
   <a class="catalog-pager__nav" href="{{ $pag.Prev.URL }}" rel="prev">‹ Prev</a>
@@ -30,6 +29,3 @@
   {{- end }}
   <span class="catalog-pager__total">{{ $pag.TotalNumberOfElements }} items</span>
 </nav>
-{{- else }}
-<p class="catalog-pager__total">{{ $pag.TotalNumberOfElements }} items</p>
-{{- end }}

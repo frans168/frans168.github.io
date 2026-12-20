@@ -27,7 +27,6 @@
     return;
   }
   var items = data && Array.isArray(data.items) ? data.items : [];
-  var contact = data && data.contact ? data.contact : {};
 
   input.hidden = false;
 
@@ -46,8 +45,13 @@
     return [item.t, item.s, item.c, item.m].join(' ').toLowerCase();
   }
 
-  function quote(s) {
-    return '"' + String(s == null ? '' : s).replace(/[\\"]/g, '\\$&') + '"';
+  function chip(className, label, url) {
+    if (!label) return '';
+    var text = esc(label);
+    if (url) {
+      return '<a class="' + className + '" href="' + esc(url) + '">' + text + '</a>';
+    }
+    return '<span class="' + className + '">' + text + '</span>';
   }
 
   function card(item) {
@@ -57,21 +61,16 @@
       ? '<img src="' + esc(item.i) + '" alt="' + title + '" loading="lazy" width="480" height="360">'
       : '<span class="catalog-card__placeholder">' + esc(String(item.t || '?').charAt(0)) + '</span>';
 
-    var chips = '';
-    if (item.c) {
-      chips += '<span class="catalog-chip">' + esc(String(item.c).split(', ')[0]) + '</span>';
-    }
-    if (item.m) {
-      chips += '<span class="catalog-chip catalog-chip--supplier">' + esc(String(item.m).split(', ')[0]) + '</span>';
-    }
+    var chips = chip('catalog-chip', item.c, item.cu) +
+      chip('catalog-chip catalog-chip--supplier', item.m, item.mu);
 
-    var msg = encodeURIComponent('Hi, I\'m interested in ' + quote(item.t) + ' — ' + item.u);
+    var msg = encodeURIComponent('Hi, I\'m interested in "' + item.t + '" — ' + (item.p || item.u));
     var actions = '';
-    if (contact.telegram) {
-      actions += '<a class="catalog-contact catalog-contact--telegram" href="https://t.me/' + encodeURIComponent(contact.telegram) + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" aria-label="Contact via Telegram" title="Telegram">' + ICON_TG + '</a>';
+    if (item.tg) {
+      actions += '<a class="catalog-contact catalog-contact--telegram" href="https://t.me/' + encodeURIComponent(item.tg) + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" aria-label="Contact via Telegram" title="Telegram">' + ICON_TG + '</a>';
     }
-    if (contact.whatsapp) {
-      actions += '<a class="catalog-contact catalog-contact--whatsapp" href="https://wa.me/' + encodeURIComponent(contact.whatsapp) + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp" title="WhatsApp">' + ICON_WA + '</a>';
+    if (item.wa) {
+      actions += '<a class="catalog-contact catalog-contact--whatsapp" href="https://wa.me/' + encodeURIComponent(item.wa) + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp" title="WhatsApp">' + ICON_WA + '</a>';
     }
 
     return '<article class="catalog-card">' +

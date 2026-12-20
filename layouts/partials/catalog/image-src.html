@@ -1,0 +1,14 @@
+{{- $raw := . | default "" -}}
+{{- $src := "" -}}
+{{- if $raw -}}
+  {{- $rawStr := printf "%v" $raw -}}
+  {{- if or (hasPrefix $rawStr "http://") (hasPrefix $rawStr "https://") (hasPrefix $rawStr "//") -}}
+    {{- $src = $rawStr -}}
+  {{- else -}}
+    {{- $rel := strings.TrimPrefix "/" $rawStr -}}
+    {{- if fileExists (path.Join "static" $rel) -}}
+      {{- $src = printf "/%s" $rel -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

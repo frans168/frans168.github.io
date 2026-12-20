@@ -1,4 +1,4 @@
-# TODO: 换成真实域名（Haite Electronics 域名待定），影响 canonical / sitemap / RSS 里的绝对地址
+# TODO: replace with the production domain before launch (affects canonical, sitemap and RSS URLs)
 baseURL = 'https://example.org/'
 locale = 'en-us'
 timeZone = 'Asia/Shanghai'
@@ -26,9 +26,9 @@ theme = 'hugo-theme-ladder'
 [params]
   brand = 'Haite Electronics'
   avatarURL = '/images/avatar.png'
-  author = 'fafa'
-  authorDescription = '记录思考与成长'
-  info = '这里是 fafa 的博客'
+  author = 'Haite Electronics'
+  authorDescription = 'Electronic components and lighting products supplier'
+  info = 'Global supplier of LED lighting, solar products and hardware.'
   favicon = '/images/avatar.png'
   darkModeTheme = 'data-dark-mode'
 
@@ -41,11 +41,11 @@ theme = 'hugo-theme-ladder'
   [params.contact]
     person   = 'Ms. Jamby Zhang'
     hotline  = '+86-13682461049'
-    office   = '+86-13682461049'          # 与 hotline 同号，About 页合并显示
+    office   = '+86-13682461049'          # Same number as hotline; merged on the About page
     email    = 'sales@componentsindustry.com'
     skype    = 'Jambyzhang'
-    telegram = 'http4629163171hitech'     # handle，不含 @ 和 t.me/
-    whatsapp = '8618902847824'            # wa.me 纯数字格式
+    telegram = 'http4629163171hitech'     # Handle only, without @ or t.me/
+    whatsapp = '8618902847824'            # wa.me digits format
     vk       = 'https://vk.ru/im/channels/-241886043'
     address  = 'RM 1904A, 19/F., LUCKY COMMERCIAL CENTRE, NO. 103 DES VOEUX ROAD WEST, HONGKONG.'
 
