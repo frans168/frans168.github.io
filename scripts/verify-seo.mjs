@@ -132,6 +132,7 @@ if (exists('static/search/index.json')) {
   const idx = JSON.parse(read('static/search/index.json'));
   check('search index 7,051 items', Array.isArray(idx.items) && idx.items.length === 7051, `got ${idx.items?.length}`);
   check('search index has MPN for every item', Array.isArray(idx.items) && idx.items.every((it) => typeof it.p === 'string' && it.p.length > 0));
+  check('search index contains regression sample 009162006301150', Array.isArray(idx.items) && idx.items.some((it) => it.p === '009162006301150' && it.u === '/products/009162006301150-1957548/'));
 }
 check('llms.txt template generated from baseURL', exists('layouts/index.llms.txt'));
 const imgMain = countFiles('static/images/products', (p) => /-900\.webp$/.test(p));

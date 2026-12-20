@@ -1,4 +1,6 @@
 <div class="catalog-search" data-index="{{ "search/index.json" | relURL }}">
-  <label class="sr-only" for="catalog-search">Search products</label>
-  <input id="catalog-search" type="search" placeholder="Search part number (fuzzy), manufacturer or category - press Enter" autocomplete="off" aria-label="Search products">
+  <form class="catalog-search__form" role="search" action="{{ "/" | relURL }}" method="get">
+    <label class="sr-only" for="catalog-search">Search products</label>
+    <input id="catalog-search" name="q" type="search" placeholder="Search part number (fuzzy), manufacturer or category - press Enter" autocomplete="off" aria-label="Search products">
+  </form>
 </div>

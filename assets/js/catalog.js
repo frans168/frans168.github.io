@@ -266,6 +266,13 @@
       runSearch();
     }
   });
+  var searchForm = searchRoot.querySelector('form');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      runSearch();
+    });
+  }
 
   // Support ?q= search URLs
   try {
