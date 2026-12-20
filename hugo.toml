@@ -1,0 +1,56 @@
+# TODO: 换成真实域名（Haite Electronics 域名待定），影响 canonical / sitemap / RSS 里的绝对地址
+baseURL = 'https://example.org/'
+locale = 'en-us'
+timeZone = 'Asia/Shanghai'
+hasCJKLanguage = false
+title = 'Haite Electronics'
+theme = 'hugo-theme-ladder'
+
+[pagination]
+  pagerSize = 12
+
+[menus]
+  [[menus.main]]
+    name = 'Products'
+    pageRef = '/'
+    weight = 1
+  [[menus.main]]
+    name = 'Manufacturers'
+    pageRef = '/manufacturers'
+    weight = 2
+  [[menus.main]]
+    name = 'About-US'
+    pageRef = '/about-us'
+    weight = 3
+
+[params]
+  brand = 'Haite Electronics'
+  avatarURL = '/images/avatar.png'
+  author = 'fafa'
+  authorDescription = '记录思考与成长'
+  info = '这里是 fafa 的博客'
+  favicon = '/images/avatar.png'
+  darkModeTheme = 'data-dark-mode'
+
+  [params.options]
+    showDarkMode = true
+    enableImgZooming = true
+    enableMultiLang = false
+    showMetaTags = true
+
+  [params.contact]
+    person   = 'Ms. Jamby Zhang'
+    hotline  = '+86-13682461049'
+    office   = '+86-13682461049'          # 与 hotline 同号，About 页合并显示
+    email    = 'sales@componentsindustry.com'
+    skype    = 'Jambyzhang'
+    telegram = 'http4629163171hitech'     # handle，不含 @ 和 t.me/
+    whatsapp = '8618902847824'            # wa.me 纯数字格式
+    vk       = 'https://vk.ru/im/channels/-241886043'
+    address  = 'RM 1904A, 19/F., LUCKY COMMERCIAL CENTRE, NO. 103 DES VOEUX ROAD WEST, HONGKONG.'
+
+[taxonomies]
+  category = 'categories'
+  supplier = 'suppliers'
+  series = 'series'
+  tag = 'tags'

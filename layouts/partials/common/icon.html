@@ -1,0 +1,6 @@
+{{- $icon := .Site.Params.favicon | default "/images/avatar.png" | relURL -}}
+<link rel="icon" href="{{ $icon }}" sizes="16x16">
+
+<link rel="apple-touch-icon" href="{{ $icon }}">
+
+<link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">

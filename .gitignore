@@ -1,0 +1,15 @@
+# Hugo 构建产物
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 依赖与临时文件
+node_modules/
+.opencode/
+.shot-*.png

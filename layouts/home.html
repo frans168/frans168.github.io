@@ -1,0 +1,6 @@
+{{ define "content" }}
+<div class="catalog">
+  <h1>{{ .Title }}</h1>
+  <ul>{{ range where site.RegularPages "Section" "products" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</div>
+{{ end }}
