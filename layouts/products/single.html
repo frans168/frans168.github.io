@@ -63,7 +63,7 @@
   {{- $cats := .Params.categories | default slice -}}
   {{- $related := slice -}}
   {{- if $cats -}}
-    {{- $related = where (where (where site.RegularPages "Section" "products") "Params.categories" "intersect" $cats) "RelPermalink" "ne" .RelPermalink | first 4 -}}
+    {{- $related = where (where (where site.RegularPages "Section" "products") "Params.categories" "intersect" $cats) "RelPermalink" "ne" .RelPermalink | first 16 -}}
   {{- end -}}
   {{- with $related }}
   <section class="catalog-related">
