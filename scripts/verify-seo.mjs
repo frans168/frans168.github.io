@@ -168,6 +168,10 @@ check('home: no visible catalog heading', !/<h1[^>]*class="[^"]*catalog-heading/
 check('home: 24 product cards', countCards(home) === 24, `got ${countCards(home)}`);
 check('home: pagination to page 2', /href="[^"]*page\/2\/?"/.test(home));
 check('home: no inline search index', !home.includes('id="catalog-index"'));
+const cssHref = home.match(/href="([^"]*\/css\/main\.min\.[a-f0-9]+\.css)"/i)?.[1] || '';
+const cssRel = cssHref.replace(/^\//, '').replace(/^https?:\/\/[^/]+\//, '');
+const builtCss = cssRel ? readPub(cssRel) : '';
+check('search: hidden attribute rule in built CSS', /\[hidden\]\s*\{\s*display\s*:\s*none\s*!important\s*;?\s*\}/.test(builtCss));
 check('home: no external webfont', !home.includes('lxgw-wenkai') && !home.includes('jsdelivr'));
 check('home: no old demo product names', !/LED Flood Light 100W|Solar Panel 450W/.test(home));
 check('home: title mentions connectors/Hitech', /Hitech Electronics Components/i.test(home.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''));

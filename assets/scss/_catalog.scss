@@ -7,6 +7,11 @@
 
 // Catalog: product grid, cards, facet sidebar, pagination, detail, about, contact
 
+// Ensure the HTML hidden attribute always wins over component display rules.
+[hidden] {
+  display: none !important;
+}
+
 .catalog,
 .catalog-detail-wrap,
 .about-page {
