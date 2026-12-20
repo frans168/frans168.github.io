@@ -1,6 +1,6 @@
 ---
 title: "Rectangular Connector Accessories"
-description: "Rectangular Connector Accessories (Rectangular Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Rectangular Connector Accessories (Rectangular Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "rectangular-connectors"
 l1Name: "Rectangular Connectors"

@@ -1,6 +1,6 @@
 ---
 title: "Molex"
-description: "Molex: 447 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Molex: 447 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "molex"
 mfrName: "Molex"
 productCount: 447

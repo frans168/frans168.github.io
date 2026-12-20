@@ -1,6 +1,6 @@
 ---
 title: "Coaxial Connector (RF) Terminators"
-description: "Coaxial Connector (RF) Terminators (Coaxial Connectors (RF)): 50 products from 15 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Coaxial Connector (RF) Terminators (Coaxial Connectors (RF)): 50 products from 15 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "coaxial-connectors-rf"
 l1Name: "Coaxial Connectors (RF)"

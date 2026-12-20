@@ -1,6 +1,6 @@
 ---
 title: "Edgeboard Connectors"
-description: "Edgeboard Connectors (Card Edge Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Edgeboard Connectors (Card Edge Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "card-edge-connectors"
 l1Name: "Card Edge Connectors"

@@ -1,6 +1,6 @@
 ---
 title: "Coaxial Connector (RF) Contacts"
-description: "Coaxial Connector (RF) Contacts (Coaxial Connectors (RF)): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Coaxial Connector (RF) Contacts (Coaxial Connectors (RF)): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "coaxial-connectors-rf"
 l1Name: "Coaxial Connectors (RF)"

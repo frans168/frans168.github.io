@@ -1,6 +1,6 @@
 ---
 title: "Wire to Board"
-description: "Wire to Board (Terminal Blocks): 50 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Wire to Board (Terminal Blocks): 50 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminal-blocks"
 l1Name: "Terminal Blocks"

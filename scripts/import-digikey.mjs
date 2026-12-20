@@ -281,10 +281,10 @@ for (const g of groups) {
       .join(', ');
     let description = `${mpn} from ${brand}: ${desc || 'connector and interconnect component'}.`;
     if (specBits) description += ` Key specs: ${specBits}.`;
-    if (priceOnRequest) description += ' Price on request - contact Haite Electronics for a quote.';
-    else description += ` ${unitPriceDisplay} per unit (USD). Request a quote from Haite Electronics.`;
+    if (priceOnRequest) description += ' Price on request - contact Hitech Electronics Components for a quote.';
+    else description += ` ${unitPriceDisplay} per unit (USD). Request a quote from Hitech Electronics Components.`;
     description = trimTo(description, 160);
-    if (description.length < 30) description = trimTo(`${description} Connector and interconnect component supplied by Haite Electronics.`, 160);
+    if (description.length < 30) description = trimTo(`${description} Connector and interconnect component supplied by Hitech Electronics Components.`, 160);
 
     const status = String(article.part_status || 'Unknown').trim();
     const stock = Number(article.stock) || 0;
@@ -578,7 +578,7 @@ for (const l1 of l1List) {
     const mfrCount = new Set(subList.map((p) => p.brand)).size;
     const specLabels = topSpecLabels(subList, 5).map(([label]) => label);
     const mfrTop = topBrands(subList, 5).map(([name]) => `[${name}](/manufacturers/${slugify(name)}/)`).join(', ');
-    const desc = trimTo(`${ch.name} (${l1.name}): ${subList.length} products from ${mfrCount} manufacturers. Compare specs, prices and stock at Haite Electronics.`, 158);
+    const desc = trimTo(`${ch.name} (${l1.name}): ${subList.length} products from ${mfrCount} manufacturers. Compare specs, prices and stock at Hitech Electronics Components.`, 158);
     const body = [
       `${ch.name} is a subcategory of [${l1.name}](/categories/${l1.slug}/). This catalog lists ${subList.length} ${ch.name.toLowerCase()} products from ${mfrCount} manufacturer${mfrCount === 1 ? '' : 's'}.`,
       '',
@@ -675,11 +675,11 @@ for (const [name, stat] of brandStatsMap.entries()) {
   if (profile) {
     profile = trimTo(profile, 420);
   }
-  const generated = `${name} is represented in the Haite Electronics connector catalog with ${stat.count} product${stat.count === 1 ? '' : 's'}${topCats.length ? `, mainly in ${topCats.join(', ')}` : ''}. Browse the available part numbers below, compare specifications and request a quotation for the quantities you need.`;
+  const generated = `${name} is represented in the Hitech Electronics Components connector catalog with ${stat.count} product${stat.count === 1 ? '' : 's'}${topCats.length ? `, mainly in ${topCats.join(', ')}` : ''}. Browse the available part numbers below, compare specifications and request a quotation for the quantities you need.`;
   const bodyProfile = profile
     ? `${profile}\n\n${name} products in this catalog cover ${stat.count} part${stat.count === 1 ? '' : 's'}${topCats.length ? ` across ${topCats.join(', ')}` : ''}. Use the list below to compare specifications, pricing and stock status, or send us a part list for cross-reference and volume pricing.`
     : generated;
-  const metaDesc = trimTo(`${name}: ${stat.count} connector and interconnect product${stat.count === 1 ? '' : 's'} in the Haite Electronics catalog. Compare specs and request a quote.`, 158);
+  const metaDesc = trimTo(`${name}: ${stat.count} connector and interconnect product${stat.count === 1 ? '' : 's'} in the Hitech Electronics Components catalog. Compare specs and request a quote.`, 158);
   const noindex = stat.count < 3;
   manufacturersData.push({
     name,
@@ -721,7 +721,7 @@ write(
   path.join(ROOT, 'content/manufacturers/_index.md'),
   fm({
     title: 'Manufacturers',
-    description: 'Connector and interconnect manufacturers represented in the Haite Electronics catalog. Browse suppliers by product count and product families.',
+    description: 'Connector and interconnect manufacturers represented in the Hitech Electronics Components catalog. Browse suppliers by product count and product families.',
     date: '2026-12-13T08:11:19Z',
     lastmod: '2026-12-13T08:11:19Z',
     weight: 1

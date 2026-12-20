@@ -1,6 +1,6 @@
 ---
 title: "Blade Type Power Connector Contacts"
-description: "Blade Type Power Connector Contacts (Blade Type Power Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Blade Type Power Connector Contacts (Blade Type Power Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "blade-type-power-connectors"
 l1Name: "Blade Type Power Connectors"

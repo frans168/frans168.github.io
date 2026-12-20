@@ -1,6 +1,6 @@
 ---
 title: "Circular Connector Adapters"
-description: "Circular Connector Adapters (Circular Connectors): 50 products from 13 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Circular Connector Adapters (Circular Connectors): 50 products from 13 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "circular-connectors"
 l1Name: "Circular Connectors"

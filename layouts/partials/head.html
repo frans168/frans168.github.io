@@ -5,27 +5,27 @@
 {{- with .Scratch.Get "canonicalURL" }}{{ $canonical = . }}{{ end -}}
 {{- $title := "" -}}
 {{- if .IsHome -}}
-  {{- $title = "Haite Electronics | Connectors & Interconnect Components Supplier" -}}
+  {{- $title = "Hitech Electronics Components | Connectors & Interconnect Components Supplier" -}}
 {{- else if eq .Type "products" -}}
-  {{- $title = printf "%s | %s | Haite Electronics" .Title .Params.brand -}}
+  {{- $title = printf "%s | %s | Hitech Electronics Components" .Title .Params.brand -}}
 {{- else if eq .Type "categories" -}}
   {{- if .Params.level -}}
     {{- if eq (int .Params.level) 1 -}}
-      {{- $title = printf "%s Connectors & Components | Haite Electronics" .Title -}}
+      {{- $title = printf "%s Connectors & Components | Hitech Electronics Components" .Title -}}
     {{- else -}}
-      {{- $title = printf "%s - %s | Haite Electronics" .Title .Params.l1Name -}}
+      {{- $title = printf "%s - %s | Hitech Electronics Components" .Title .Params.l1Name -}}
     {{- end -}}
   {{- else -}}
-    {{- $title = "Product Categories | Haite Electronics" -}}
+    {{- $title = "Product Categories | Hitech Electronics Components" -}}
   {{- end -}}
 {{- else if eq .Type "manufacturers" -}}
   {{- if .Params.mfrSlug -}}
-    {{- $title = printf "%s Connectors & Components | Haite Electronics" .Title -}}
+    {{- $title = printf "%s Connectors & Components | Hitech Electronics Components" .Title -}}
   {{- else -}}
-    {{- $title = "Connector Manufacturers Directory | Haite Electronics" -}}
+    {{- $title = "Connector Manufacturers Directory | Hitech Electronics Components" -}}
   {{- end -}}
 {{- else -}}
-  {{- $title = printf "%s | Haite Electronics" .Title -}}
+  {{- $title = printf "%s | Hitech Electronics Components" .Title -}}
 {{- end -}}
 {{- if gt $pageNumber 1 -}}
   {{- $title = printf "%s (Page %d)" $title $pageNumber -}}
@@ -46,7 +46,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
-  <meta name="author" content="Haite Electronics">
+  <meta name="author" content="Hitech Electronics Components">
   <meta name="robots" content="{{ $robots }}">
   <link rel="canonical" href="{{ $canonical }}">
   <link rel="alternate" hreflang="en" href="{{ $canonical }}">

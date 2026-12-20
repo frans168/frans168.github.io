@@ -5,7 +5,7 @@ defaultContentLanguage = 'en'
 locale = 'en-us'
 timeZone = 'Asia/Shanghai'
 hasCJKLanguage = false
-title = 'Haite Electronics'
+title = 'Hitech Electronics Components'
 theme = 'hugo-theme-ladder'
 enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term']
@@ -44,11 +44,11 @@ disableKinds = ['taxonomy', 'term']
     weight = 4
 
 [params]
-  brand = 'Haite Electronics'
+  brand = 'Hitech Electronics Components'
   avatarURL = '/images/avatar.png'
-  author = 'Haite Electronics'
+  author = 'Hitech Electronics Components'
   authorDescription = 'Connector and interconnect components supplier'
-  description = 'Haite Electronics supplies connectors, terminal blocks, RF, circular, rectangular, fiber optic and board-to-board interconnect components from leading manufacturers, with public USD pricing, stock status and datasheets.'
+  description = 'Hitech Electronics Components supplies connectors, terminal blocks, RF, circular, rectangular, fiber optic and board-to-board interconnect components from leading manufacturers, with public USD pricing, stock status and datasheets.'
   info = 'Connector and interconnect components supplier for Europe and global buyers.'
   favicon = '/images/avatar.png'
   darkModeTheme = 'data-dark-mode'

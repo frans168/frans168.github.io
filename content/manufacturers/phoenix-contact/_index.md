@@ -1,6 +1,6 @@
 ---
 title: "Phoenix Contact"
-description: "Phoenix Contact: 417 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Phoenix Contact: 417 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "phoenix-contact"
 mfrName: "Phoenix Contact"
 productCount: 417

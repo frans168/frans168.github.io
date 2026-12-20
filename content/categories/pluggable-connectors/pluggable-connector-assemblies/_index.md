@@ -1,6 +1,6 @@
 ---
 title: "Pluggable Connector Assemblies"
-description: "Pluggable Connector Assemblies (Pluggable Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Pluggable Connector Assemblies (Pluggable Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "pluggable-connectors"
 l1Name: "Pluggable Connectors"

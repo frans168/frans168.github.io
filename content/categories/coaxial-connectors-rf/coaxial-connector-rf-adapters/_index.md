@@ -1,6 +1,6 @@
 ---
 title: "Coaxial Connector (RF) Adapters"
-description: "Coaxial Connector (RF) Adapters (Coaxial Connectors (RF)): 50 products from 11 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Coaxial Connector (RF) Adapters (Coaxial Connectors (RF)): 50 products from 11 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "coaxial-connectors-rf"
 l1Name: "Coaxial Connectors (RF)"

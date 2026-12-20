@@ -1,9 +1,9 @@
 ---
 title: "Privacy Policy"
-description: "Haite Electronics Privacy Policy: how we collect, use and protect contact, quotation and website usage information, and how to contact us."
+description: "Hitech Electronics Components Privacy Policy: how we collect, use and protect contact, quotation and website usage information, and how to contact us."
 ---
 
-This Privacy Policy explains how Haite Electronics collects, uses and protects personal information when you visit this website or contact us for product information, quotations or order support.
+This Privacy Policy explains how Hitech Electronics Components collects, uses and protects personal information when you visit this website or contact us for product information, quotations or order support.
 
 ## Information we collect
 
@@ -29,7 +29,7 @@ You may ask us to access, correct or delete the personal information you have pr
 
 ## Contact
 
-For any privacy question or request, please contact Haite Electronics:
+For any privacy question or request, please contact Hitech Electronics Components:
 
 - Email: [sales@componentsindustry.com](mailto:sales@componentsindustry.com)
 - Phone: +86-13682461049

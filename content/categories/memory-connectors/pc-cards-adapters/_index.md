@@ -1,6 +1,6 @@
 ---
 title: "PC Cards - Adapters"
-description: "PC Cards - Adapters (Memory Connectors): 19 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "PC Cards - Adapters (Memory Connectors): 19 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "memory-connectors"
 l1Name: "Memory Connectors"

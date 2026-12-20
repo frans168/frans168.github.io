@@ -1,6 +1,6 @@
 ---
 title: "Pluggable Connector Accessories"
-description: "Pluggable Connector Accessories (Pluggable Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Pluggable Connector Accessories (Pluggable Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "pluggable-connectors"
 l1Name: "Pluggable Connectors"

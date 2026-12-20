@@ -1,6 +1,6 @@
 ---
 title: "Card Edge Connector Housings"
-description: "Card Edge Connector Housings (Card Edge Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Card Edge Connector Housings (Card Edge Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "card-edge-connectors"
 l1Name: "Card Edge Connectors"

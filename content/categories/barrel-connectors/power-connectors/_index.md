@@ -1,6 +1,6 @@
 ---
 title: "Power Connectors"
-description: "Power Connectors (Barrel Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Power Connectors (Barrel Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "barrel-connectors"
 l1Name: "Barrel Connectors"

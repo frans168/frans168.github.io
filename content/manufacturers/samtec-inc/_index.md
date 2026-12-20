@@ -1,6 +1,6 @@
 ---
 title: "Samtec Inc."
-description: "Samtec Inc.: 113 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Samtec Inc.: 113 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "samtec-inc"
 mfrName: "Samtec Inc."
 productCount: 113

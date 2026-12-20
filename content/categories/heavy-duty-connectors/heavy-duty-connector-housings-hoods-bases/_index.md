@@ -1,6 +1,6 @@
 ---
 title: "Heavy Duty Connector Housings, Hoods, Bases"
-description: "Heavy Duty Connector Housings, Hoods, Bases (Heavy Duty Connectors): 50 products from 2 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Heavy Duty Connector Housings, Hoods, Bases (Heavy Duty Connectors): 50 products from 2 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "heavy-duty-connectors"
 l1Name: "Heavy Duty Connectors"

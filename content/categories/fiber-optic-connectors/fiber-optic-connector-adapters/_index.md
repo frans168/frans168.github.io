@@ -1,6 +1,6 @@
 ---
 title: "Fiber Optic Connector Adapters"
-description: "Fiber Optic Connector Adapters (Fiber Optic Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Fiber Optic Connector Adapters (Fiber Optic Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "fiber-optic-connectors"
 l1Name: "Fiber Optic Connectors"

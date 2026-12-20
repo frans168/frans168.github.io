@@ -1,6 +1,6 @@
 ---
 title: "Specialized"
-description: "Specialized (Backplane Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Specialized (Backplane Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "backplane-connectors"
 l1Name: "Backplane Connectors"

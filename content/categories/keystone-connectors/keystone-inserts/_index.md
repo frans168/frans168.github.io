@@ -1,6 +1,6 @@
 ---
 title: "Keystone Inserts"
-description: "Keystone Inserts (Keystone Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Keystone Inserts (Keystone Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "keystone-connectors"
 l1Name: "Keystone Connectors"

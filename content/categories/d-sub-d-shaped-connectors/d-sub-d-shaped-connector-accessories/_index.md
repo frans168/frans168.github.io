@@ -1,6 +1,6 @@
 ---
 title: "D-Sub, D-Shaped Connector Accessories"
-description: "D-Sub, D-Shaped Connector Accessories (D-Sub, D-Shaped Connectors): 50 products from 14 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "D-Sub, D-Shaped Connector Accessories (D-Sub, D-Shaped Connectors): 50 products from 14 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "d-sub-d-shaped-connectors"
 l1Name: "D-Sub, D-Shaped Connectors"

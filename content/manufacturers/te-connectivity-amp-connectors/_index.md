@@ -1,6 +1,6 @@
 ---
 title: "TE Connectivity AMP Connectors"
-description: "TE Connectivity AMP Connectors: 1281 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "TE Connectivity AMP Connectors: 1281 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "te-connectivity-amp-connectors"
 mfrName: "TE Connectivity AMP Connectors"
 productCount: 1281

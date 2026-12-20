@@ -1,6 +1,6 @@
 ---
 title: "Preci-Dip"
-description: "Preci-Dip: 6 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Preci-Dip: 6 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "preci-dip"
 mfrName: "Preci-Dip"
 productCount: 6

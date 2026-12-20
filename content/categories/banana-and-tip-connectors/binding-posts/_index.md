@@ -1,6 +1,6 @@
 ---
 title: "Binding Posts"
-description: "Binding Posts (Banana and Tip Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Binding Posts (Banana and Tip Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "banana-and-tip-connectors"
 l1Name: "Banana and Tip Connectors"

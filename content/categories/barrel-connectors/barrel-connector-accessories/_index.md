@@ -1,6 +1,6 @@
 ---
 title: "Barrel Connector Accessories"
-description: "Barrel Connector Accessories (Barrel Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Barrel Connector Accessories (Barrel Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "barrel-connectors"
 l1Name: "Barrel Connectors"

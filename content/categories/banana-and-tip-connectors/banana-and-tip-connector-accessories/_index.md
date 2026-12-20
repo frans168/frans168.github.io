@@ -1,6 +1,6 @@
 ---
 title: "Banana and Tip Connector Accessories"
-description: "Banana and Tip Connector Accessories (Banana and Tip Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Banana and Tip Connector Accessories (Banana and Tip Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "banana-and-tip-connectors"
 l1Name: "Banana and Tip Connectors"

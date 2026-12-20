@@ -1,6 +1,6 @@
 ---
 title: "Card Edge Connector Contacts"
-description: "Card Edge Connector Contacts (Card Edge Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Card Edge Connector Contacts (Card Edge Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "card-edge-connectors"
 l1Name: "Card Edge Connectors"

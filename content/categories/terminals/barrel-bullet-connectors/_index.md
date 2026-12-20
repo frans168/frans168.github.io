@@ -1,6 +1,6 @@
 ---
 title: "Barrel, Bullet Connectors"
-description: "Barrel, Bullet Connectors (Terminals): 50 products from 5 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Barrel, Bullet Connectors (Terminals): 50 products from 5 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminals"
 l1Name: "Terminals"

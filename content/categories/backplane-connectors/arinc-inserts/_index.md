@@ -1,6 +1,6 @@
 ---
 title: "ARINC Inserts"
-description: "ARINC Inserts (Backplane Connectors): 50 products from 5 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "ARINC Inserts (Backplane Connectors): 50 products from 5 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "backplane-connectors"
 l1Name: "Backplane Connectors"

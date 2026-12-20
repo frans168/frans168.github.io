@@ -1,6 +1,6 @@
 ---
 title: "Circular Connector Housings"
-description: "Circular Connector Housings (Circular Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Circular Connector Housings (Circular Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "circular-connectors"
 l1Name: "Circular Connectors"

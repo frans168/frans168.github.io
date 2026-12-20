@@ -1,6 +1,6 @@
 ---
 title: "D-Sub, D-Shaped Connector Backshells, Hoods"
-description: "D-Sub, D-Shaped Connector Backshells, Hoods (D-Sub, D-Shaped Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Haite…"
+description: "D-Sub, D-Shaped Connector Backshells, Hoods (D-Sub, D-Shaped Connectors): 50 products from 9 manufacturers. Compare specs, prices and stock at Hitech…"
 level: 2
 l1Slug: "d-sub-d-shaped-connectors"
 l1Name: "D-Sub, D-Shaped Connectors"

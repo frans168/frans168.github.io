@@ -1,6 +1,6 @@
 ---
 title: "Board In, Direct Wire to Board"
-description: "Board In, Direct Wire to Board (Rectangular Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Board In, Direct Wire to Board (Rectangular Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "rectangular-connectors"
 l1Name: "Rectangular Connectors"

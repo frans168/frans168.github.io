@@ -1,6 +1,6 @@
 ---
 title: "Free Hanging, Panel Mount"
-description: "Free Hanging, Panel Mount (Rectangular Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Free Hanging, Panel Mount (Rectangular Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "rectangular-connectors"
 l1Name: "Rectangular Connectors"

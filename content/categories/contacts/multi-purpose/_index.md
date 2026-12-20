@@ -1,6 +1,6 @@
 ---
 title: "Multi Purpose"
-description: "Multi Purpose (Contacts): 50 products from 5 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Multi Purpose (Contacts): 50 products from 5 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "contacts"
 l1Name: "Contacts"

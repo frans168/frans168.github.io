@@ -1,6 +1,6 @@
 ---
 title: "Contacts, Spring Loaded (Pogo Pins), and Pressure"
-description: "Contacts, Spring Loaded (Pogo Pins), and Pressure (Contacts): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Contacts, Spring Loaded (Pogo Pins), and Pressure (Contacts): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "contacts"
 l1Name: "Contacts"

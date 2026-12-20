@@ -1,6 +1,6 @@
 ---
 title: "Leadframe"
-description: "Leadframe (Contacts): 50 products from 2 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Leadframe (Contacts): 50 products from 2 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "contacts"
 l1Name: "Contacts"

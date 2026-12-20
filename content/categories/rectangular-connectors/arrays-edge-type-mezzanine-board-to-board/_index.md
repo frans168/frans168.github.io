@@ -1,6 +1,6 @@
 ---
 title: "Arrays, Edge Type, Mezzanine (Board to Board)"
-description: "Arrays, Edge Type, Mezzanine (Board to Board) (Rectangular Connectors): 50 products from 4 manufacturers. Compare specs, prices and stock at Haite…"
+description: "Arrays, Edge Type, Mezzanine (Board to Board) (Rectangular Connectors): 50 products from 4 manufacturers. Compare specs, prices and stock at Hitech…"
 level: 2
 l1Slug: "rectangular-connectors"
 l1Name: "Rectangular Connectors"

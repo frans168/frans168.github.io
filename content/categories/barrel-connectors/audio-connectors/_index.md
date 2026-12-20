@@ -1,6 +1,6 @@
 ---
 title: "Audio Connectors"
-description: "Audio Connectors (Barrel Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Audio Connectors (Barrel Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "barrel-connectors"
 l1Name: "Barrel Connectors"

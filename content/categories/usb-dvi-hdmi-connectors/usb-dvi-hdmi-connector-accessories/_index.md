@@ -1,6 +1,6 @@
 ---
 title: "USB, DVI, HDMI Connector Accessories"
-description: "USB, DVI, HDMI Connector Accessories (USB, DVI, HDMI Connectors): 50 products from 18 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "USB, DVI, HDMI Connector Accessories (USB, DVI, HDMI Connectors): 50 products from 18 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "usb-dvi-hdmi-connectors"
 l1Name: "USB, DVI, HDMI Connectors"

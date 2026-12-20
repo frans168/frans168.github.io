@@ -1,6 +1,6 @@
 ---
 title: "Sullins Connector Solutions"
-description: "Sullins Connector Solutions: 111 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Sullins Connector Solutions: 111 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "sullins-connector-solutions"
 mfrName: "Sullins Connector Solutions"
 productCount: 111

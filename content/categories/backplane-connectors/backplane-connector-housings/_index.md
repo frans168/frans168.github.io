@@ -1,6 +1,6 @@
 ---
 title: "Backplane Connector Housings"
-description: "Backplane Connector Housings (Backplane Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Backplane Connector Housings (Backplane Connectors): 50 products from 10 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "backplane-connectors"
 l1Name: "Backplane Connectors"

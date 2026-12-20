@@ -1,6 +1,6 @@
 ---
 title: "CAP-A-USB-LAN CAP USB-A JACK W/LANYARD"
-description: "CAP-A-USB-LAN from L-com: CAP USB-A JACK W/LANYARD. Key specs: Accessory Type Cover, Dust. $4.36 per unit (USD). Request a quote from Haite Electronics."
+description: "CAP-A-USB-LAN from L-com: CAP USB-A JACK W/LANYARD. Key specs: Accessory Type Cover, Dust. $4.36 per unit (USD). Request a quote from Hitech Electronics Components."
 mpn: "CAP-A-USB-LAN"
 brand: "L-com"
 supplierSlug: "l-com"

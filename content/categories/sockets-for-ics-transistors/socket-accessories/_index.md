@@ -1,6 +1,6 @@
 ---
 title: "Socket Accessories"
-description: "Socket Accessories (Sockets for ICs, Transistors): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Socket Accessories (Sockets for ICs, Transistors): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "sockets-for-ics-transistors"
 l1Name: "Sockets for ICs, Transistors"

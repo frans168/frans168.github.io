@@ -1,6 +1,6 @@
 ---
 title: "Weidmüller"
-description: "Weidmüller: 66 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Weidmüller: 66 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "weidmuller"
 mfrName: "Weidmüller"
 productCount: 66

@@ -1,6 +1,6 @@
 ---
 title: "Modular/Ethernet Connector Plug Housings"
-description: "Modular/Ethernet Connector Plug Housings (Modular/Ethernet Connectors): 50 products from 12 manufacturers. Compare specs, prices and stock at Haite…"
+description: "Modular/Ethernet Connector Plug Housings (Modular/Ethernet Connectors): 50 products from 12 manufacturers. Compare specs, prices and stock at Hitech…"
 level: 2
 l1Slug: "modular-ethernet-connectors"
 l1Name: "Modular/Ethernet Connectors"

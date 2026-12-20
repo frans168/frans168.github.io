@@ -1,6 +1,6 @@
 ---
 title: "TE Intercontec"
-description: "TE Intercontec: 3 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "TE Intercontec: 3 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "te-intercontec"
 mfrName: "TE Intercontec"
 productCount: 3
@@ -13,4 +13,4 @@ date: "2026-12-13T08:11:19Z"
 lastmod: "2026-12-13T08:11:19Z"
 ---
 
-TE Intercontec is represented in the Haite Electronics connector catalog with 3 products, mainly in Circular Connectors. Browse the available part numbers below, compare specifications and request a quotation for the quantities you need.
+TE Intercontec is represented in the Hitech Electronics Components connector catalog with 3 products, mainly in Circular Connectors. Browse the available part numbers below, compare specifications and request a quotation for the quantities you need.

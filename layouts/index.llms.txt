@@ -1,8 +1,8 @@
 {{- $products := where site.RegularPages "Section" "products" -}}
 {{- $c := site.Params.contact | default dict -}}
-# Haite Electronics
+# Hitech Electronics Components
 
-> Haite Electronics is a connector and interconnect components supplier for Europe and global buyers, offering public USD pricing, stock status and manufacturer datasheets.
+> Hitech Electronics Components is a connector and interconnect components supplier for Europe and global buyers, offering public USD pricing, stock status and manufacturer datasheets.
 
 - Website: {{ site.BaseURL }}
 - Catalog: {{ len $products }} connector and interconnect products across {{ len hugo.Data.catalog.categories }} categories and {{ len hugo.Data.catalog.manufacturers }} manufacturers
@@ -14,7 +14,7 @@
 - [All products]({{ "/" | absURL }}): complete catalog with search, pricing and status
 - [Product categories]({{ "/categories/" | absURL }}): category directory with buying guides
 - [Manufacturers]({{ "/manufacturers/" | absURL }}): connector manufacturer directory
-- [About Haite Electronics]({{ "/about-us/" | absURL }}): company profile, markets and contact details
+- [About Hitech Electronics Components]({{ "/about-us/" | absURL }}): company profile, markets and contact details
 - [Privacy Policy]({{ "/privacy/" | absURL }}): privacy and data practices
 
 ## Categories

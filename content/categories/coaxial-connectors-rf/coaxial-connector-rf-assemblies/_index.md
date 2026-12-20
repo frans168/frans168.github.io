@@ -1,6 +1,6 @@
 ---
 title: "Coaxial Connector (RF) Assemblies"
-description: "Coaxial Connector (RF) Assemblies (Coaxial Connectors (RF)): 50 products from 13 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Coaxial Connector (RF) Assemblies (Coaxial Connectors (RF)): 50 products from 13 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "coaxial-connectors-rf"
 l1Name: "Coaxial Connectors (RF)"

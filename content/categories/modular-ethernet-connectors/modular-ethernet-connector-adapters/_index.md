@@ -1,6 +1,6 @@
 ---
 title: "Modular/Ethernet Connector Adapters"
-description: "Modular/Ethernet Connector Adapters (Modular/Ethernet Connectors): 50 products from 15 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Modular/Ethernet Connector Adapters (Modular/Ethernet Connectors): 50 products from 15 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "modular-ethernet-connectors"
 l1Name: "Modular/Ethernet Connectors"

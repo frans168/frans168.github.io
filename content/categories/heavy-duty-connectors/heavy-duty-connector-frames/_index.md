@@ -1,6 +1,6 @@
 ---
 title: "Heavy Duty Connector Frames"
-description: "Heavy Duty Connector Frames (Heavy Duty Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Heavy Duty Connector Frames (Heavy Duty Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "heavy-duty-connectors"
 l1Name: "Heavy Duty Connectors"

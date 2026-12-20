@@ -1,6 +1,6 @@
 ---
 title: "Housings, Boots"
-description: "Housings, Boots (Terminals): 50 products from 1 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Housings, Boots (Terminals): 50 products from 1 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminals"
 l1Name: "Terminals"

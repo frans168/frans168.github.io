@@ -1,6 +1,6 @@
 ---
 title: "IC Sockets"
-description: "IC Sockets (Sockets for ICs, Transistors): 50 products from 11 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "IC Sockets (Sockets for ICs, Transistors): 50 products from 11 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "sockets-for-ics-transistors"
 l1Name: "Sockets for ICs, Transistors"

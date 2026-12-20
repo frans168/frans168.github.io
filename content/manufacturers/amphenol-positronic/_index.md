@@ -1,6 +1,6 @@
 ---
 title: "Amphenol Positronic"
-description: "Amphenol Positronic: 9 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Amphenol Positronic: 9 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "amphenol-positronic"
 mfrName: "Amphenol Positronic"
 productCount: 9

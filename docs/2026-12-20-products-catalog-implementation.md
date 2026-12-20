@@ -89,7 +89,7 @@ node_modules/
 - [ ] **Step 2: 改 `hugo.toml`**
 
 - 菜单三项（`pageRef` 分别 `/`、`/manufacturers`、`/about-us`，`weight` 1/2/3），删掉 文章/标签/归档/留言板 四项。
-- `title = 'Haite Electronics'`、`brand = 'Haite Electronics'`（真实站名待定，先占位并留 TODO 注释）。
+- `title = 'Hitech Electronics Components'`、`brand = 'Hitech Electronics Components'`（真实站名待定，先占位并留 TODO 注释）。
 - `baseURL` 仍是 `https://example.org/`，留 `# TODO: 换成真实域名` 注释，本轮不动（影响 canonical/sitemap/RSS 里的绝对地址，上线前必须改）。
 - `paginate = 10` 删除，改为：
 

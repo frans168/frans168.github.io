@@ -1,6 +1,6 @@
 ---
 title: "Specialized"
-description: "Specialized (Terminal Blocks): 50 products from 2 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Specialized (Terminal Blocks): 50 products from 2 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminal-blocks"
 l1Name: "Terminal Blocks"

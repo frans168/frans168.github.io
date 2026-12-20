@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end verification for the Haite Electronics SEO/GEO rebuild.
+ * End-to-end verification for the Hitech Electronics Components SEO/GEO rebuild.
  * Run from the repository root after `hugo --cleanDestinationDir`.
  */
 import fs from 'node:fs';
@@ -168,7 +168,7 @@ check('home: pagination to page 2', /href="[^"]*page\/2\/?"/.test(home));
 check('home: no inline search index', !home.includes('id="catalog-index"'));
 check('home: no external webfont', !home.includes('lxgw-wenkai') && !home.includes('jsdelivr'));
 check('home: no old demo product names', !/LED Flood Light 100W|Solar Panel 450W/.test(home));
-check('home: title mentions connectors/Haite', /Haite Electronics/i.test(home.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''));
+check('home: title mentions connectors/Hitech', /Hitech Electronics Components/i.test(home.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''));
 check('home: footer clean with privacy link', /Privacy Policy/.test(home) && !/Powered by|Ladder/.test(home));
 check('home: RSS link not double slash', !/index\.xml/.test(home) || !/\/\/index\.xml/.test(home));
 const homeGraph = flattenGraph(jsonLd(home));
@@ -191,7 +191,7 @@ check('sample product page exists', !!prod);
 if (prod) {
   checkCommonHead('product 738W-X2/01', prod);
   const ptitle = prod.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '';
-  check('product: title has MPN, brand & site', /738W-X2\/01/.test(ptitle) && /Qualtek/.test(ptitle) && /Haite Electronics/.test(ptitle), ptitle);
+  check('product: title has MPN, brand & site', /738W-X2\/01/.test(ptitle) && /Qualtek/.test(ptitle) && /Hitech Electronics Components/.test(ptitle), ptitle);
   const pcanon = canonical(prod);
   check('product: canonical is self', pcanon === 'https://example.org/products/738w-x2-01-1164208/', pcanon);
   check('product: og:type product', /<meta[^>]+property=["']og:type["'][^>]+content=["']product["']/i.test(prod));
@@ -334,7 +334,7 @@ check('about page exists', !!about);
 if (about) {
   checkCommonHead('about', about);
   check('about: no TODO placeholder', !/TODO/.test(about));
-  check('about: company/contact content', /Haite Electronics/.test(about) && /sales@componentsindustry\.com/.test(about) && /Hong Kong|LUCKY COMMERCIAL CENTRE/i.test(about));
+  check('about: company/contact content', /Hitech Electronics Components/.test(about) && /sales@componentsindustry\.com/.test(about) && /Hong Kong|LUCKY COMMERCIAL CENTRE/i.test(about));
   check('about: Asia/Europe market mention or connector positioning', /connector|interconnect/i.test(about));
   check('about: privacy link', /Privacy Policy/.test(about));
 }
@@ -367,7 +367,7 @@ if (sitemap) {
 const llms = readPub('llms.txt');
 check('llms.txt exists in public', !!llms);
 if (llms) {
-  check('llms: overview + category/manufacturer links + contact', /Haite Electronics/.test(llms) && /\/categories\//.test(llms) && /\/manufacturers\//.test(llms) && /sales@componentsindustry\.com/.test(llms) && /7,051|7051/.test(llms));
+  check('llms: overview + category/manufacturer links + contact', /Hitech Electronics Components/.test(llms) && /\/categories\//.test(llms) && /\/manufacturers\//.test(llms) && /sales@componentsindustry\.com/.test(llms) && /7,051|7051/.test(llms));
 }
 const searchIdxRaw = readPub('search/index.json');
 check('search index published', !!searchIdxRaw);

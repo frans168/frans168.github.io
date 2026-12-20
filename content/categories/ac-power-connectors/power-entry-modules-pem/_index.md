@@ -1,6 +1,6 @@
 ---
 title: "Power Entry Modules (PEM)"
-description: "Power Entry Modules (PEM) (AC Power Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Power Entry Modules (PEM) (AC Power Connectors): 50 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "ac-power-connectors"
 l1Name: "AC Power Connectors"

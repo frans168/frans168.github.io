@@ -1,6 +1,6 @@
 ---
 title: "D-Sub, D-Shaped Connector Terminators"
-description: "D-Sub, D-Shaped Connector Terminators (D-Sub, D-Shaped Connectors): 31 products from 5 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "D-Sub, D-Shaped Connector Terminators (D-Sub, D-Shaped Connectors): 31 products from 5 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "d-sub-d-shaped-connectors"
 l1Name: "D-Sub, D-Shaped Connectors"

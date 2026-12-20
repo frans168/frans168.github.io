@@ -1,6 +1,6 @@
 ---
 title: "SLS-RGB-RED STRAIN RELIEF SLEEVE FOR"
-description: "SLS-RGB-RED from Belden Inc.: STRAIN RELIEF SLEEVE FOR. $0.3479 per unit (USD). Request a quote from Haite Electronics."
+description: "SLS-RGB-RED from Belden Inc.: STRAIN RELIEF SLEEVE FOR. $0.3479 per unit (USD). Request a quote from Hitech Electronics Components."
 mpn: "SLS-RGB-RED"
 brand: "Belden Inc."
 supplierSlug: "belden-inc"

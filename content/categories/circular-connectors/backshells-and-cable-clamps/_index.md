@@ -1,6 +1,6 @@
 ---
 title: "Backshells and Cable Clamps"
-description: "Backshells and Cable Clamps (Circular Connectors): 50 products from 5 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Backshells and Cable Clamps (Circular Connectors): 50 products from 5 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "circular-connectors"
 l1Name: "Circular Connectors"

@@ -1,9 +1,9 @@
 ---
 title: "About Us"
-description: "About Haite Electronics: connector and interconnect components supplier serving Europe and global buyers with public pricing, stock data and technical support."
+description: "About Hitech Electronics Components: connector and interconnect components supplier serving Europe and global buyers with public pricing, stock data and technical support."
 ---
 
-Haite Electronics is an independent supplier of connectors and interconnect components for industrial, automotive, telecommunications, medical and consumer electronics manufacturers. Our catalog covers more than 7,000 parts across 31 product categories, including terminal blocks, circular and rectangular connectors, backplane and board-to-board interconnects, RF and coaxial connectors, fiber optic components, USB and power connectors, and the contacts, housings and accessories that support them.
+Hitech Electronics Components is an independent supplier of connectors and interconnect components for industrial, automotive, telecommunications, medical and consumer electronics manufacturers. Our catalog covers more than 7,000 parts across 31 product categories, including terminal blocks, circular and rectangular connectors, backplane and board-to-board interconnects, RF and coaxial connectors, fiber optic components, USB and power connectors, and the contacts, housings and accessories that support them.
 
 We work with established connector manufacturers such as TE Connectivity, Molex, Amphenol, Phoenix Contact, Samtec, WAGO, Harting, JST, Hirose and many others. Every product page lists the manufacturer part number, current specifications, part status, RoHS information and a direct datasheet link so engineers and buyers can verify a part before requesting a quotation.
 

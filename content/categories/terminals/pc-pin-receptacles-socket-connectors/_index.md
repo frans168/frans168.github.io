@@ -1,6 +1,6 @@
 ---
 title: "PC Pin Receptacles, Socket Connectors"
-description: "PC Pin Receptacles, Socket Connectors (Terminals): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "PC Pin Receptacles, Socket Connectors (Terminals): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminals"
 l1Name: "Terminals"

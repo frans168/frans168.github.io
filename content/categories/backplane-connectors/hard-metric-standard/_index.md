@@ -1,6 +1,6 @@
 ---
 title: "Hard Metric, Standard"
-description: "Hard Metric, Standard (Backplane Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Hard Metric, Standard (Backplane Connectors): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "backplane-connectors"
 l1Name: "Backplane Connectors"

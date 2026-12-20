@@ -1,6 +1,6 @@
 ---
 title: "Quick Connects, Quick Disconnect Connectors"
-description: "Quick Connects, Quick Disconnect Connectors (Terminals): 50 products from 3 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Quick Connects, Quick Disconnect Connectors (Terminals): 50 products from 3 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminals"
 l1Name: "Terminals"

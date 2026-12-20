@@ -1,6 +1,6 @@
 ---
 title: "Power Entry Connector Accessories"
-description: "Power Entry Connector Accessories (AC Power Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Power Entry Connector Accessories (AC Power Connectors): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "ac-power-connectors"
 l1Name: "AC Power Connectors"

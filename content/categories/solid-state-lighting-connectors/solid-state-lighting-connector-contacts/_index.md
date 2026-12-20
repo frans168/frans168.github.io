@@ -1,6 +1,6 @@
 ---
 title: "Solid State Lighting Connector Contacts"
-description: "Solid State Lighting Connector Contacts (Solid State Lighting Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite…"
+description: "Solid State Lighting Connector Contacts (Solid State Lighting Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech…"
 level: 2
 l1Slug: "solid-state-lighting-connectors"
 l1Name: "Solid State Lighting Connectors"

@@ -403,7 +403,7 @@ static/images/products/…    # 种子产品图（先用占位图，尺寸统一
 
 ## 10. 还需要你提供的素材（不阻塞开工）
 
-- **站点名 / 公司名**：`title`、`brand`、`site.webmanifest` 的 `name` 用哪个？（邮箱域名是 `componentsindustry.com`，如果公司就叫 Components Industry 我就用它，当前先占位 `Haite Electronics`。）
+- **站点名 / 公司名**：`title`、`brand`、`site.webmanifest` 的 `name` 用哪个？（邮箱域名是 `componentsindustry.com`，如果公司就叫 Components Industry 我就用它，当前先占位 `Hitech Electronics Components`。）
 - **正式域名**：`baseURL` 现在是 `https://example.org/`，上线前必须给真实值（影响 canonical / sitemap / RSS）。
 - 产品分类清单（英文名）。
 - 供应商清单。
@@ -420,7 +420,7 @@ static/images/products/…    # 种子产品图（先用占位图，尺寸统一
 | `.gitignore` 编码损坏 | 第 9 行 `# 依赖与临时文�?node_modules/` 把 `node_modules/` 吞进了注释，实际没被忽略 | 整行重写为 `# 依赖与临时文件` + `node_modules/`，并补 `.opencode/` |
 | `paginate` 已废弃 | `hugo.toml` 里 `paginate = 10` | 换成 `[pagination] pagerSize = 12` |
 | 模板字段废弃 | 主题 `_default/list.html`、`blog/list.html` 用 `.Params.title` | 项目级复制这两个模板，改成 `.Title`（不动 submodule） |
-| 站名占位 | `title`/`brand`/`site.webmanifest` 还是 `My New Hugo Project` | 统一成真实站名（先占位 `Haite Electronics` + TODO） |
+| 站名占位 | `title`/`brand`/`site.webmanifest` 还是 `My New Hugo Project` | 统一成真实站名（先占位 `Hitech Electronics Components` + TODO） |
 | `baseURL` 占位 | 还是 `https://example.org/` | 留 TODO，上线前必须换成真实域名（影响 canonical/sitemap/RSS） |
 | 仓库没有首个提交 | submodule 已 add，其余全未跟踪 | 每个任务结束提交一次，第一个任务即产生首个 commit |
 | SCSS `@import` 警告 | 主题 14 个 scss 文件用 `@import` | **本轮不改**：改成 `@use` 要重构主题全部变量作用域，风险大于收益，属主题遗留技术债，记录在案 |

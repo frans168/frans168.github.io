@@ -1,6 +1,6 @@
 ---
 title: "Mill-Max Manufacturing Corp."
-description: "Mill-Max Manufacturing Corp.: 182 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "Mill-Max Manufacturing Corp.: 182 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "mill-max-manufacturing-corp"
 mfrName: "Mill-Max Manufacturing Corp."
 productCount: 182

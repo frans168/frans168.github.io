@@ -1,6 +1,6 @@
 ---
 title: "Plugs and Receptacles"
-description: "Plugs and Receptacles (AC Power Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Plugs and Receptacles (AC Power Connectors): 50 products from 11 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "ac-power-connectors"
 l1Name: "AC Power Connectors"

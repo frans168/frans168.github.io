@@ -1,6 +1,6 @@
 ---
 title: "Blade Type Power Connector Assemblies"
-description: "Blade Type Power Connector Assemblies (Blade Type Power Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Blade Type Power Connector Assemblies (Blade Type Power Connectors): 50 products from 6 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "blade-type-power-connectors"
 l1Name: "Blade Type Power Connectors"

@@ -1,6 +1,6 @@
 ---
 title: "Barrier Blocks"
-description: "Barrier Blocks (Terminal Blocks): 50 products from 8 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Barrier Blocks (Terminal Blocks): 50 products from 8 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminal-blocks"
 l1Name: "Terminal Blocks"

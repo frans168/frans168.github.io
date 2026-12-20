@@ -1,6 +1,6 @@
 ---
 title: "Wire to Board Connectors"
-description: "Wire to Board Connectors (Terminals): 50 products from 7 manufacturers. Compare specs, prices and stock at Haite Electronics."
+description: "Wire to Board Connectors (Terminals): 50 products from 7 manufacturers. Compare specs, prices and stock at Hitech Electronics Components."
 level: 2
 l1Slug: "terminals"
 l1Name: "Terminals"

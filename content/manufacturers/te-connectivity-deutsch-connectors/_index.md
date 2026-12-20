@@ -1,6 +1,6 @@
 ---
 title: "TE Connectivity Deutsch Connectors"
-description: "TE Connectivity Deutsch Connectors: 99 connector and interconnect products in the Haite Electronics catalog. Compare specs and request a quote."
+description: "TE Connectivity Deutsch Connectors: 99 connector and interconnect products in the Hitech Electronics Components catalog. Compare specs and request a quote."
 mfrSlug: "te-connectivity-deutsch-connectors"
 mfrName: "TE Connectivity Deutsch Connectors"
 productCount: 99
