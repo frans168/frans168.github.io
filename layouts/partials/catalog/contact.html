@@ -1,0 +1,29 @@
+{{- $page := .page -}}
+{{- $style := .style | default "compact" -}}
+{{- $c := site.Params.contact | default dict -}}
+{{- $msg := printf "Hi, I'm interested in \"%s\" — %s" $page.Title $page.Permalink -}}
+{{- $tgRaw := $page.Params.telegram | default $c.telegram | default "" -}}
+{{- $tg := $tgRaw | replaceRE `^https?://t\.me/` "" | replaceRE `^@` "" | replaceRE `[/?#].*$` "" | strings.TrimSpace -}}
+{{- $waRaw := $page.Params.whatsapp | default $c.whatsapp | default "" -}}
+{{- $wa := $waRaw | replaceRE `[^0-9]` "" | replaceRE `^00` "" -}}
+{{- $email := $c.email | default "" -}}
+<div class="catalog-contacts catalog-contacts--{{ $style }}">
+  {{- with $tg }}
+  <a class="catalog-contact catalog-contact--telegram" href="https://t.me/{{ . }}?text={{ $msg | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="Contact via Telegram" title="Telegram">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.3c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 12.8 1.6 11.3c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.6.2 1.4 1.4z"/></svg>
+    {{- if eq $style "full" }}<span>Telegram</span>{{ end -}}
+  </a>
+  {{- end }}
+  {{- with $wa }}
+  <a class="catalog-contact catalog-contact--whatsapp" href="https://wa.me/{{ . }}?text={{ $msg | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.2.1.4 0 .6l-.4.5c-.1.2-.3.4-.1.7.1.3.6 1.2 1.4 1.9 1 .9 1.8 1.2 2 1.3.2.1.4.1.6-.1.1-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.9.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
+    {{- if eq $style "full" }}<span>WhatsApp</span>{{ end -}}
+  </a>
+  {{- end }}
+  {{- if and $email (eq $style "full") }}
+  <a class="catalog-contact catalog-contact--email" href="mailto:{{ $email }}?subject={{ printf "Inquiry: %s" $page.Title | urlquery }}" aria-label="Email us" title="Email">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+    <span>Email</span>
+  </a>
+  {{- end }}
+</div>

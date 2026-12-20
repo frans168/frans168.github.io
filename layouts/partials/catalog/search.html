@@ -1,0 +1,16 @@
+{{- $items := .items -}}
+{{- $contact := site.Params.contact | default dict -}}
+{{- $idx := slice -}}
+{{- range $items -}}
+  {{- $idx = $idx | append (dict
+    "t" .Title
+    "u" .RelPermalink
+    "s" (.Params.summary | default "")
+    "i" (.Params.image | default "")
+    "c" (delimit (.Params.categories | default slice) ", ")
+    "m" (delimit (.Params.suppliers | default slice) ", ")) -}}
+{{- end -}}
+<div class="catalog-search">
+  <input id="catalog-search" type="search" placeholder="Search products…" autocomplete="off" aria-label="Search products" hidden>
+</div>
+<script type="application/json" id="catalog-index">{{ dict "contact" (dict "telegram" ($contact.telegram | default "") "whatsapp" ($contact.whatsapp | default "")) "items" $idx | jsonify | safeJS }}</script>

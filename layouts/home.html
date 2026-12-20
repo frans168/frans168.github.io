@@ -1,6 +1,5 @@
 {{ define "content" }}
-<div class="catalog">
-  <h1>{{ .Title }}</h1>
-  <ul>{{ range where site.RegularPages "Section" "products" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
-</div>
+  {{ $pages := where site.RegularPages "Section" "products" }}
+  {{ $pag := .Paginate $pages }}
+  {{ partial "catalog/layout.html" (dict "ctx" . "pag" $pag "items" $pages "facet" "categories" "heading" .Title "active" "" "allURL" "/") }}
 {{ end }}

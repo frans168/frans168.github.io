@@ -1,0 +1,35 @@
+{{- $pag := .pag -}}
+{{- $total := $pag.TotalPages -}}
+{{- if gt $total 1 }}
+<nav class="catalog-pager" aria-label="Pagination">
+  {{- if $pag.HasPrev }}
+  <a class="catalog-pager__nav" href="{{ $pag.Prev.URL }}" rel="prev">‹ Prev</a>
+  {{- else }}
+  <span class="catalog-pager__nav is-disabled" aria-disabled="true">‹ Prev</span>
+  {{- end }}
+  {{- $cur := $pag.PageNumber -}}
+  {{- $prevShown := 0 -}}
+  {{- range $pag.Pagers }}
+    {{- $n := .PageNumber -}}
+    {{- if or (eq $n 1) (eq $n $total) (and (ge $n (sub $cur 2)) (le $n (add $cur 2))) }}
+      {{- if and $prevShown (gt (sub $n $prevShown) 1) }}
+  <span class="catalog-pager__gap" aria-hidden="true">…</span>
+      {{- end }}
+      {{- if eq $n $cur }}
+  <span class="catalog-pager__num is-active" aria-current="page">{{ $n }}</span>
+      {{- else }}
+  <a class="catalog-pager__num" href="{{ .URL }}">{{ $n }}</a>
+      {{- end }}
+      {{- $prevShown = $n }}
+    {{- end }}
+  {{- end }}
+  {{- if $pag.HasNext }}
+  <a class="catalog-pager__nav" href="{{ $pag.Next.URL }}" rel="next">Next ›</a>
+  {{- else }}
+  <span class="catalog-pager__nav is-disabled" aria-disabled="true">Next ›</span>
+  {{- end }}
+  <span class="catalog-pager__total">{{ $pag.TotalNumberOfElements }} items</span>
+</nav>
+{{- else }}
+<p class="catalog-pager__total">{{ $pag.TotalNumberOfElements }} items</p>
+{{- end }}
