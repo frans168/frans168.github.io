@@ -1,7 +1,8 @@
 {{- $page := .page -}}
 {{- $style := .style | default "compact" -}}
 {{- $c := site.Params.contact | default dict -}}
-{{- $msg := printf "Hi, I'm interested in \"%s\" — %s" $page.Title $page.Permalink -}}
+{{- $url := $page.Permalink | default ($page.RelPermalink | absURL) -}}
+{{- $msg := printf "Hi, I'm interested in \"%s\" - %s" $page.Title $url -}}
 {{- $tgRaw := $page.Params.telegram | default $c.telegram | default "" -}}
 {{- $tg := $tgRaw | replaceRE `^https?://t\.me/` "" | replaceRE `^@` "" | replaceRE `[/?#].*$` "" | strings.TrimSpace -}}
 {{- $waRaw := $page.Params.whatsapp | default $c.whatsapp | default "" -}}

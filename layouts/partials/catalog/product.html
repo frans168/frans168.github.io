@@ -1,0 +1,122 @@
+{{- .Scratch.Set "pageNumber" 1 -}}
+{{- .Scratch.Set "canonicalURL" .Permalink -}}
+{{- $relPages := slice -}}
+{{- range .Params.related -}}
+  {{- $slug := . -}}
+  {{- with site.GetPage (printf "/products/%s" $slug) -}}
+    {{- $relPages = $relPages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $relPages = $relPages | first 16 -}}
+{{- if lt (len $relPages) 16 -}}
+  {{- $seen := slice -}}
+  {{- range $relPages }}{{ $seen = $seen | append .RelPermalink }}{{ end -}}
+  {{- $seen = $seen | append .RelPermalink -}}
+  {{- $fallback := where (where site.RegularPages "Section" "products") "Params.categoryL2Slug" .Params.categoryL2Slug -}}
+  {{- range sort $fallback "Title" -}}
+    {{- if lt (len $relPages) 16 -}}
+      {{- if not (in $seen .RelPermalink) -}}
+        {{- $seen = $seen | append .RelPermalink -}}
+        {{- $relPages = $relPages | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<article class="catalog-detail-wrap">
+  {{ partial "catalog/breadcrumb.html" (dict "ctx" .) }}
+  <div class="catalog-detail">
+    <div class="catalog-gallery">
+      {{- if .Params.hasImage }}
+      <img id="catalog-main-img" class="catalog-gallery__main" src="{{ .Params.image }}" alt="{{ .Title }}" width="960" height="720">
+      {{- else }}
+      <div id="catalog-main-img" class="catalog-gallery__placeholder" aria-label="{{ .Title }} image placeholder">{{ substr .Title 0 1 }}</div>
+      {{- end }}
+    </div>
+    <div class="catalog-detail__info">
+      <h1>{{ .Title }}</h1>
+      <div class="catalog-detail__chips">
+        {{- with .Params.categoryL1 }}<a class="catalog-chip" href="{{ $.Params.categoryL1Url }}">{{ . }}</a>{{ end }}
+        {{- with .Params.categoryL2 }}<a class="catalog-chip" href="{{ $.Params.categoryL2Url }}">{{ . }}</a>{{ end }}
+        {{- with .Params.brand }}<a class="catalog-chip catalog-chip--supplier" href="{{ printf "/manufacturers/%s/" $.Params.supplierSlug }}">{{ . }}</a>{{ end }}
+      </div>
+      {{- with .Params.shortDescription }}
+      <p class="catalog-detail__summary">{{ . }}</p>
+      {{- end }}
+      <div class="catalog-detail__meta">
+        <span class="catalog-status catalog-status--{{ .Params.partStatus | urlize }}">Status: {{ .Params.partStatus }}</span>
+        {{- if .Params.rohs }}<span class="catalog-meta-pill">RoHS compliant</span>{{ end }}
+        {{- with .Params.series }}<span class="catalog-meta-pill">Series: {{ . }}</span>{{ end }}
+        {{- with .Params.packaging }}<span class="catalog-meta-pill">Packaging: {{ . }}</span>{{ end }}
+      </div>
+      <div class="catalog-price-box">
+        {{- if .Params.priceOnRequest }}
+        <p class="catalog-price-request">Price on request</p>
+        <p class="catalog-price-note">This part is not listed with an active price. Contact us for availability and a quotation.</p>
+        {{- else }}
+        <p class="catalog-price-line">
+          <span class="catalog-price">{{ .Params.unitPriceDisplay }}</span>
+          <span class="catalog-price-unit">per unit (USD)</span>
+        </p>
+        {{- range .Params.pricePackages }}
+          {{- if .tiers }}
+          <p class="catalog-price-note">{{ .packaging }} &middot; minimum order {{ .moq }} piece{{ if ne .moq 1 }}s{{ end }}</p>
+          <div class="catalog-price-table-wrap">
+            <table class="catalog-price-table">
+              <thead>
+                <tr><th scope="col">Quantity</th><th scope="col">Unit price</th><th scope="col">Extended</th></tr>
+              </thead>
+              <tbody>
+                {{- range .tiers }}
+                <tr>
+                  <td>{{ .qty }}+</td>
+                  <td>{{ .unitdisplay }}</td>
+                  <td>{{ .extdisplay }}</td>
+                </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+          {{- end }}
+        {{- end }}
+        {{- end }}
+      </div>
+      {{ partial "catalog/contact.html" (dict "page" . "style" "full") }}
+    </div>
+  </div>
+
+  <section class="catalog-specs">
+    <h2>Specifications</h2>
+    <table>
+      <tbody>
+        <tr><th>Manufacturer Part Number</th><td>{{ .Params.mpn }}</td></tr>
+        <tr><th>Manufacturer</th><td><a href="{{ printf "/manufacturers/%s/" .Params.supplierSlug }}">{{ .Params.brand }}</a></td></tr>
+        <tr><th>Part Status</th><td>{{ .Params.partStatus }}</td></tr>
+        {{- with .Params.digiKeyPartNumber }}<tr><th>Catalog Reference</th><td>{{ . }}</td></tr>{{ end }}
+        {{- with .Params.stockDisplay }}<tr><th>Stock</th><td>{{ . }}</td></tr>{{ end }}
+        {{- range .Params.specs }}
+        <tr><th>{{ .label }}</th><td>{{ .value }}</td></tr>
+        {{- end }}
+        {{- with .Params.datasheet }}
+        <tr><th>Datasheet</th><td><a href="{{ . }}" target="_blank" rel="noopener noreferrer">View datasheet{{ with $.Params.datasheetHost }} ({{ . }}){{ end }}</a></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="catalog-overview">
+    <h2>Part overview</h2>
+    <p>{{ .Params.brand }} {{ .Params.mpn }} is a {{ .Params.categoryL2 }} part in the {{ .Params.categoryL1 }} range. {{ .Description }}</p>
+    <p>Compare the specifications and quantity pricing above, download the manufacturer datasheet, or send us the part number and target quantity for a cross-reference or volume quotation.</p>
+  </section>
+
+  {{- if $relPages }}
+  <section class="catalog-related">
+    <h2>Related products</h2>
+    <div class="catalog-list catalog-list--compact">
+      {{- range $relPages }}
+        {{ partial "catalog/card.html" (dict "page" .) }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</article>

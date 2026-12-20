@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // Product detail: switch main image from thumbnails
+  // Product detail: switch main image from thumbnails when present
   var thumbs = document.querySelectorAll('[data-src][data-target]');
   Array.prototype.forEach.call(thumbs, function (el) {
     el.addEventListener('click', function () {
@@ -12,25 +12,32 @@
     });
   });
 
+  // Keep the active category visible inside the scrollable sidebar tree
+  var sideList = document.querySelector('.catalog-side__list--tree');
+  var activeSide = sideList && sideList.querySelector('.catalog-side__item.is-active');
+  if (sideList && activeSide) {
+    var listRect = sideList.getBoundingClientRect();
+    var activeRect = activeSide.getBoundingClientRect();
+    var offset = activeRect.top - listRect.top;
+    if (offset < 0 || offset > sideList.clientHeight - 48) {
+      sideList.scrollTop += offset - 48;
+    }
+  }
+
+  var searchRoot = document.querySelector('.catalog-search');
   var input = document.getElementById('catalog-search');
-  var indexEl = document.getElementById('catalog-index');
   var list = document.getElementById('catalog-list');
   var pager = document.getElementById('catalog-pagination');
   var results = document.getElementById('catalog-results');
   var count = document.getElementById('catalog-count');
-  if (!input || !indexEl || !list || !results || !count) return;
+  if (!searchRoot || !input || !list || !results || !count) return;
 
-  var data;
-  try {
-    data = JSON.parse(indexEl.textContent);
-  } catch (e) {
-    return;
-  }
-  var items = data && Array.isArray(data.items) ? data.items : [];
-
-  input.hidden = false;
-
+  var indexUrl = searchRoot.getAttribute('data-index') || '/search/index.json';
+  var items = null;
+  var loading = false;
+  var pendingValue = null;
   var MAX = 50;
+
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -64,7 +71,7 @@
     var chips = chip('catalog-chip', item.c, item.cu) +
       chip('catalog-chip catalog-chip--supplier', item.m, item.mu);
 
-    var msg = encodeURIComponent('Hi, I\'m interested in "' + item.t + '" — ' + (item.p || item.u));
+    var msg = encodeURIComponent('Hi, I\'m interested in "' + item.t + '"');
     var actions = '';
     if (item.tg) {
       actions += '<a class="catalog-contact catalog-contact--telegram" href="https://t.me/' + encodeURIComponent(item.tg) + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" aria-label="Contact via Telegram" title="Telegram">' + ICON_TG + '</a>';
@@ -105,6 +112,12 @@
   }
 
   function render(value) {
+    if (!items) {
+      if (loading && value) {
+        pendingValue = value;
+      }
+      return;
+    }
     var matched = filter(value);
     if (matched === null) {
       restore();
@@ -123,7 +136,65 @@
     if (pager) pager.hidden = true;
   }
 
-  input.addEventListener('input', function () {
-    render(input.value.trim());
-  });
+  function syncUrl(value) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var url = new URL(window.location.href);
+      if (value) {
+        url.searchParams.set('q', value);
+      } else {
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState(null, '', url.toString());
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function loadIndex() {
+    if (items || loading) return;
+    loading = true;
+    fetch(indexUrl, { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        items = data && Array.isArray(data.items) ? data.items : [];
+        loading = false;
+        var value = pendingValue !== null ? pendingValue : input.value.trim();
+        pendingValue = null;
+        if (value) render(value);
+      })
+      .catch(function () {
+        loading = false;
+        if (pendingValue !== null) {
+          count.textContent = 'Search is temporarily unavailable. Please browse the categories or try again.';
+          count.hidden = false;
+        }
+      });
+  }
+
+  function handleInput() {
+    var value = input.value.trim();
+    loadIndex();
+    render(value);
+    syncUrl(value);
+  }
+
+  input.addEventListener('focus', loadIndex);
+  input.addEventListener('input', handleInput);
+
+  // Support ?q= search URLs
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var initial = params.get('q');
+    if (initial) {
+      input.value = initial;
+      pendingValue = initial.trim();
+      loadIndex();
+    }
+  } catch (e) {
+    /* ignore */
+  }
 })();

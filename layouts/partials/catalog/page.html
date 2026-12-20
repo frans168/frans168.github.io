@@ -1,0 +1,32 @@
+{{- .Scratch.Set "pageNumber" 1 -}}
+{{- .Scratch.Set "canonicalURL" .Permalink -}}
+<article class="about-page catalog-prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- if eq .File.ContentBaseName "about-us" }}
+  <section class="about-contact">
+    <h2>Contact us</h2>
+    <div class="about-contact__grid">
+      {{- with site.Params.contact }}
+      <div class="about-contact__card">
+        <h3>Email</h3>
+        <p><a href="mailto:{{ .email }}">{{ .email }}</a></p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Phone / WhatsApp</h3>
+        <p>{{ .hotline }}</p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Telegram / Skype</h3>
+        <p>Telegram: {{ .telegram }}</p>
+        <p>Skype: {{ .skype }}</p>
+      </div>
+      <div class="about-contact__card about-contact__card--wide">
+        <h3>Office address</h3>
+        <p>{{ .address }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</article>

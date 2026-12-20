@@ -1,0 +1,203 @@
+{{- $p := .page -}}
+{{- $canon := .canon -}}
+{{- $desc := .desc -}}
+{{- $siteURL := site.BaseURL -}}
+{{- $orgID := printf "%s#organization" $siteURL -}}
+{{- $webID := printf "%s#website" $siteURL -}}
+{{- $c := site.Params.contact | default dict -}}
+{{- $sameAs := slice -}}
+{{- with $c.vk }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $c.telegram }}{{ $sameAs = $sameAs | append (printf "https://t.me/%s" .) }}{{ end -}}
+{{- with $c.whatsapp }}{{ $sameAs = $sameAs | append (printf "https://wa.me/%s" .) }}{{ end -}}
+
+{{- $contactPoint := dict "@type" "ContactPoint" "contactType" "sales" "telephone" ($c.hotline | default "") "email" ($c.email | default "") "availableLanguage" (slice "English") -}}
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" site.Title
+  "url" $siteURL
+  "logo" (absURL (site.Params.avatarURL | default "/images/avatar.png"))
+  "description" (site.Params.description | default "")
+  "email" ($c.email | default "")
+  "telephone" ($c.hotline | default "")
+  "sameAs" $sameAs
+  "contactPoint" (slice $contactPoint)
+  "address" (dict "@type" "PostalAddress" "streetAddress" ($c.address | default "") "addressLocality" "Hong Kong" "addressCountry" "HK")
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $webID
+  "url" $siteURL
+  "name" site.Title
+  "description" (site.Params.description | default "")
+  "publisher" (dict "@id" $orgID)
+  "potentialAction" (dict "@type" "SearchAction" "target" (printf "%s?q={search_term_string}" $siteURL) "query-input" "required name=search_term_string")
+-}}
+{{- $nodes := slice $org $website -}}
+
+{{- if $p.IsHome -}}
+  {{- $items := slice -}}
+  {{- range $i, $pg := $p.Paginator.Pages -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $pg.Permalink "name" $pg.Title) -}}
+  {{- end -}}
+  {{- $nodes = $nodes | append (dict
+    "@type" "CollectionPage"
+    "@id" (printf "%s#webpage" $canon)
+    "url" $canon
+    "name" (printf "%s | Connectors & Interconnect Components" site.Title)
+    "description" $desc
+    "isPartOf" (dict "@id" $webID)
+    "about" (dict "@id" $orgID)
+    "primaryImageOfPage" (dict "@type" "ImageObject" "url" (absURL (site.Params.avatarURL | default "/images/avatar.png")))
+  ) -}}
+  {{- $nodes = $nodes | append (dict "@type" "ItemList" "@id" (printf "%s#itemlist" $canon) "itemListElement" $items "numberOfItems" (len $items)) -}}
+
+{{- else if and (eq $p.Type "products") $p.Params.mpn -}}
+  {{- $props := slice -}}
+  {{- range $p.Params.specs -}}
+    {{- $props = $props | append (dict "@type" "PropertyValue" "name" .label "value" .value) -}}
+  {{- end -}}
+  {{- $node := dict
+    "@type" "Product"
+    "@id" (printf "%s#product" $canon)
+    "name" $p.Title
+    "sku" $p.Params.mpn
+    "mpn" $p.Params.mpn
+    "brand" (dict "@type" "Brand" "name" $p.Params.brand)
+    "description" $desc
+    "url" $canon
+    "category" (printf "%s > %s" ($p.Params.categoryL1 | default "") ($p.Params.categoryL2 | default ""))
+    "additionalProperty" $props
+    "manufacturer" (dict "@type" "Organization" "name" $p.Params.brand)
+  -}}
+  {{- if $p.Params.hasImage -}}
+    {{- $node = merge $node (dict "image" (slice (absURL $p.Params.image))) -}}
+  {{- end -}}
+  {{- if not $p.Params.priceOnRequest -}}
+    {{- $status := $p.Params.partStatus | default "" -}}
+    {{- $avail := "https://schema.org/InStock" -}}
+    {{- if in (slice "Obsolete" "Discontinued") $status -}}
+      {{- $avail = "https://schema.org/Discontinued" -}}
+    {{- else if eq $status "Last Time Buy" -}}
+      {{- $avail = "https://schema.org/LimitedAvailability" -}}
+    {{- else if eq $status "Not For New Designs" -}}
+      {{- $avail = "https://schema.org/OutOfStock" -}}
+    {{- end -}}
+    {{- $offer := dict
+      "@type" "Offer"
+      "url" $canon
+      "price" $p.Params.unitPriceNumber
+      "priceCurrency" "USD"
+      "availability" $avail
+      "itemCondition" "https://schema.org/NewCondition"
+      "seller" (dict "@id" $orgID)
+    -}}
+    {{- $node = merge $node (dict "offers" $offer) -}}
+  {{- end -}}
+  {{- $nodes = $nodes | append $node -}}
+  {{- $bcItems := slice
+    (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+    (dict "@type" "ListItem" "position" 2 "name" "Categories" "item" (absURL "/categories/"))
+    (dict "@type" "ListItem" "position" 3 "name" ($p.Params.categoryL1 | default "") "item" (absURL ($p.Params.categoryL1Url | default "/categories/")))
+    (dict "@type" "ListItem" "position" 4 "name" ($p.Params.categoryL2 | default "") "item" (absURL ($p.Params.categoryL2Url | default $p.Permalink)))
+    (dict "@type" "ListItem" "position" 5 "name" $p.Title "item" $canon)
+  -}}
+  {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+
+{{- else if eq $p.Type "categories" -}}
+  {{- if $p.Params.level -}}
+    {{- $items := slice -}}
+    {{- range $i, $pg := $p.Paginator.Pages -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $pg.Permalink "name" $pg.Title) -}}
+    {{- end -}}
+    {{- $nodes = $nodes | append (dict
+      "@type" "CollectionPage"
+      "@id" (printf "%s#webpage" $canon)
+      "url" $canon
+      "name" $p.Title
+      "description" $desc
+      "isPartOf" (dict "@id" $webID)
+      "mainEntity" (dict "@id" (printf "%s#itemlist" $canon))
+    ) -}}
+    {{- $nodes = $nodes | append (dict "@type" "ItemList" "@id" (printf "%s#itemlist" $canon) "itemListElement" $items "numberOfItems" (len $items)) -}}
+    {{- if eq (int $p.Params.level) 1 -}}
+      {{- $faqs := slice -}}
+      {{- range $p.Params.faqs -}}
+        {{- $faqs = $faqs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+      {{- end -}}
+      {{- if $faqs -}}
+        {{- $nodes = $nodes | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $canon) "mainEntity" $faqs) -}}
+      {{- end -}}
+      {{- $bcItems := slice
+        (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+        (dict "@type" "ListItem" "position" 2 "name" "Categories" "item" (absURL "/categories/"))
+        (dict "@type" "ListItem" "position" 3 "name" $p.Params.l1Name "item" $canon)
+      -}}
+      {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+    {{- else -}}
+      {{- $bcItems := slice
+        (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+        (dict "@type" "ListItem" "position" 2 "name" "Categories" "item" (absURL "/categories/"))
+        (dict "@type" "ListItem" "position" 3 "name" $p.Params.l1Name "item" (absURL (printf "/categories/%s/" $p.Params.l1Slug)))
+        (dict "@type" "ListItem" "position" 4 "name" $p.Params.l2Name "item" $canon)
+      -}}
+      {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $items := slice -}}
+    {{- range $i, $cat := hugo.Data.catalog.categories -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" (absURL $cat.url) "name" $cat.name) -}}
+    {{- end -}}
+    {{- $nodes = $nodes | append (dict "@type" "CollectionPage" "@id" (printf "%s#webpage" $canon) "url" $canon "name" $p.Title "description" $desc "isPartOf" (dict "@id" $webID)) -}}
+    {{- $nodes = $nodes | append (dict "@type" "ItemList" "@id" (printf "%s#itemlist" $canon) "itemListElement" $items "numberOfItems" (len $items)) -}}
+    {{- $bcItems := slice
+      (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+      (dict "@type" "ListItem" "position" 2 "name" "Product Categories" "item" $canon)
+    -}}
+    {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+  {{- end -}}
+
+{{- else if eq $p.Type "manufacturers" -}}
+  {{- if $p.Params.mfrSlug -}}
+    {{- $items := slice -}}
+    {{- range $i, $pg := $p.Paginator.Pages -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $pg.Permalink "name" $pg.Title) -}}
+    {{- end -}}
+    {{- $mfr := dict "@type" "Organization" "name" $p.Title "url" $canon -}}
+    {{- with $p.Params.website }}{{ $mfr = merge $mfr (dict "sameAs" (slice .)) }}{{ end -}}
+    {{- $nodes = $nodes | append $mfr -}}
+    {{- $nodes = $nodes | append (dict "@type" "CollectionPage" "@id" (printf "%s#webpage" $canon) "url" $canon "name" $p.Title "description" $desc "isPartOf" (dict "@id" $webID) "mainEntity" (dict "@id" (printf "%s#itemlist" $canon))) -}}
+    {{- $nodes = $nodes | append (dict "@type" "ItemList" "@id" (printf "%s#itemlist" $canon) "itemListElement" $items "numberOfItems" (len $items)) -}}
+    {{- $bcItems := slice
+      (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+      (dict "@type" "ListItem" "position" 2 "name" "Manufacturers" "item" (absURL "/manufacturers/"))
+      (dict "@type" "ListItem" "position" 3 "name" $p.Title "item" $canon)
+    -}}
+    {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+  {{- else -}}
+    {{- $items := slice -}}
+    {{- range $i, $m := hugo.Data.catalog.manufacturers -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" (absURL $m.url) "name" $m.name) -}}
+    {{- end -}}
+    {{- $nodes = $nodes | append (dict "@type" "CollectionPage" "@id" (printf "%s#webpage" $canon) "url" $canon "name" $p.Title "description" $desc "isPartOf" (dict "@id" $webID)) -}}
+    {{- $nodes = $nodes | append (dict "@type" "ItemList" "@id" (printf "%s#itemlist" $canon) "itemListElement" $items "numberOfItems" (len $items)) -}}
+    {{- $bcItems := slice
+      (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+      (dict "@type" "ListItem" "position" 2 "name" "Manufacturers" "item" $canon)
+    -}}
+    {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+  {{- end -}}
+
+{{- else -}}
+  {{- $type := "WebPage" -}}
+  {{- if eq $p.RelPermalink "/about-us/" }}{{ $type = "AboutPage" }}{{ end -}}
+  {{- $nodes = $nodes | append (dict "@type" $type "@id" (printf "%s#webpage" $canon) "url" $canon "name" $p.Title "description" $desc "isPartOf" (dict "@id" $webID)) -}}
+  {{- $bcItems := slice
+    (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $siteURL)
+    (dict "@type" "ListItem" "position" 2 "name" $p.Title "item" $canon)
+  -}}
+  {{- $nodes = $nodes | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $canon) "itemListElement" $bcItems) -}}
+{{- end -}}
+
+{{- $graph := dict "@context" "https://schema.org" "@graph" $nodes -}}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>

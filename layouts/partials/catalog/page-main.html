@@ -1,0 +1,21 @@
+{{- if .IsHome -}}
+  {{- partial "catalog/home.html" . -}}
+{{- else if eq .Type "products" -}}
+  {{- partial "catalog/product.html" . -}}
+{{- else if eq .Type "categories" -}}
+  {{- if .Params.level -}}
+    {{- partial "catalog/category.html" . -}}
+  {{- else -}}
+    {{- partial "catalog/categories.html" . -}}
+  {{- end -}}
+{{- else if eq .Type "manufacturers" -}}
+  {{- if .Params.mfrSlug -}}
+    {{- partial "catalog/manufacturer.html" . -}}
+  {{- else -}}
+    {{- partial "catalog/manufacturers.html" . -}}
+  {{- end -}}
+{{- else if eq .Kind "404" -}}
+  {{- partial "catalog/notfound.html" . -}}
+{{- else -}}
+  {{- partial "catalog/page.html" . -}}
+{{- end -}}

@@ -1,0 +1,49 @@
+{{- $pages := sort (where (where site.RegularPages "Section" "products") "Params.supplierSlug" .Params.mfrSlug) "Title" -}}
+{{- $pag := .Paginate $pages -}}
+{{- .Scratch.Set "pageNumber" $pag.PageNumber -}}
+{{- .Scratch.Set "canonicalURL" (cond (gt $pag.PageNumber 1) (printf "%spage/%d/" .Permalink $pag.PageNumber) .Permalink) -}}
+<div class="catalog">
+  <div class="catalog-main">
+    <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ "/manufacturers/" | relURL }}">Manufacturers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+    <div class="catalog-mfr-hero">
+      {{- with .Params.logo }}
+      <img class="catalog-mfr-hero__logo" src="{{ . }}" alt="{{ $.Title }} logo" width="180" height="90" loading="lazy">
+      {{- end }}
+      <div>
+        <h1 class="catalog-heading">{{ .Title }}</h1>
+        <p class="catalog-mfr-hero__meta">
+          <span>{{ .Params.productCount }} products in catalog</span>
+          {{- with .Params.website }}
+          <span aria-hidden="true">&middot;</span>
+          <a href="{{ . }}" target="_blank" rel="noopener">Official website</a>
+          {{- end }}
+        </p>
+      </div>
+    </div>
+    <div class="catalog-guide">{{ .Content }}</div>
+    {{ partial "catalog/search.html" . }}
+    {{- if $pag.Pages }}
+    <div id="catalog-list" class="catalog-list">
+      {{- range $pag.Pages }}
+        {{ partial "catalog/card.html" (dict "page" .) }}
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="catalog-empty">No products found for this manufacturer.</p>
+    {{- end }}
+    <div id="catalog-results" class="catalog-list" hidden></div>
+    <p id="catalog-count" class="catalog-count" hidden></p>
+    <div id="catalog-pagination">
+      {{ partial "catalog/pagination.html" (dict "pag" $pag) }}
+    </div>
+  </div>
+  <aside class="catalog-aside">
+    {{ partial "catalog/sidebar.html" (dict "ctx" .) }}
+  </aside>
+</div>

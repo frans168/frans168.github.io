@@ -1,5 +1,0 @@
-{{ define "content" }}
-  {{ $pages := where site.RegularPages "Section" "products" }}
-  {{ $pag := .Paginate $pages }}
-  {{ partial "catalog/layout.html" (dict "ctx" . "pag" $pag "items" $pages "facet" "categories" "heading" .Title "active" "" "allURL" "/") }}
-{{ end }}

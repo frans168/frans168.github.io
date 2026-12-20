@@ -1,28 +1,40 @@
-{{- $facet := .facet -}}
-{{- $active := .active -}}
-{{- $allURL := .allURL | relURL -}}
-{{- $heading := .heading -}}
-{{- $tax := index site.Taxonomies $facet -}}
-{{- if $tax }}
-<nav class="catalog-side" aria-label="{{ $heading }}">
+{{- $ctx := .ctx -}}
+{{- $l1 := $ctx.Params.categoryL1Slug | default $ctx.Params.l1Slug | default "" -}}
+{{- $l2 := $ctx.Params.categoryL2Slug | default $ctx.Params.l2Slug | default "" -}}
+<nav class="catalog-side" aria-label="Product categories">
   <details class="catalog-side__details" open>
-    <summary class="catalog-side__title">{{ $heading }}</summary>
-    <ul class="catalog-side__list">
-      <li>
-        <a class="catalog-side__item{{ if eq $active "" }} is-active{{ end }}" href="{{ $allURL }}"{{ if eq $active "" }} aria-current="page"{{ end }}>
-          <span>All products</span>
-          <span class="catalog-side__count">{{ len (where site.RegularPages "Section" "products") }}</span>
-        </a>
-      </li>
-      {{- range $tax.ByCount }}
-      <li>
-        <a class="catalog-side__item{{ if eq .Page.Title $active }} is-active{{ end }}" href="{{ .Page.RelPermalink }}"{{ if eq .Page.Title $active }} aria-current="page"{{ end }}>
-          <span>{{ .Page.LinkTitle }}</span>
-          <span class="catalog-side__count">{{ .Count }}</span>
-        </a>
-      </li>
-      {{- end }}
-    </ul>
+    <summary class="catalog-side__title">Categories</summary>
+    <div class="catalog-side__head">
+      <a class="catalog-side__all" href="{{ "/" | relURL }}">All products</a>
+      <a class="catalog-side__all" href="{{ "/categories/" | relURL }}">All categories</a>
+    </div>
+    <ul class="catalog-side__list catalog-side__list--tree">
+    {{- range hugo.Data.catalog.categories }}
+    {{- $isL1 := eq $l1 .slug }}
+    <li class="catalog-side__group">
+      <details{{ if $isL1 }} open{{ end }}>
+        <summary class="catalog-side__summary">
+          <a class="catalog-side__item catalog-side__item--l1{{ if $isL1 }} is-active{{ end }}" href="{{ .url }}">
+            <span>{{ .name }}</span>
+            <span class="catalog-side__count">{{ .count }}</span>
+          </a>
+        </summary>
+        {{- if .children }}
+        <ul class="catalog-side__sublist">
+          {{- range .children }}
+          {{- $isL2 := and $isL1 (eq $l2 .slug) }}
+          <li>
+            <a class="catalog-side__item catalog-side__item--l2{{ if $isL2 }} is-active{{ end }}" href="{{ .url }}">
+              <span>{{ .name }}</span>
+              <span class="catalog-side__count">{{ .count }}</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </details>
+    </li>
+    {{- end }}
+  </ul>
   </details>
 </nav>
-{{- end }}

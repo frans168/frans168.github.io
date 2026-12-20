@@ -1,0 +1,34 @@
+{{- $products := where site.RegularPages "Section" "products" -}}
+{{- $c := site.Params.contact | default dict -}}
+# Haite Electronics
+
+> Haite Electronics is a connector and interconnect components supplier for Europe and global buyers, offering public USD pricing, stock status and manufacturer datasheets.
+
+- Website: {{ site.BaseURL }}
+- Catalog: {{ len $products }} connector and interconnect products across {{ len hugo.Data.catalog.categories }} categories and {{ len hugo.Data.catalog.manufacturers }} manufacturers
+- Contact: {{ $c.email }} | {{ $c.hotline }} | Telegram {{ $c.telegram }} | WhatsApp {{ $c.whatsapp }}
+- Address: {{ $c.address }}
+
+## Main pages
+
+- [All products]({{ "/" | absURL }}): complete catalog with search, pricing and status
+- [Product categories]({{ "/categories/" | absURL }}): category directory with buying guides
+- [Manufacturers]({{ "/manufacturers/" | absURL }}): connector manufacturer directory
+- [About Haite Electronics]({{ "/about-us/" | absURL }}): company profile, markets and contact details
+- [Privacy Policy]({{ "/privacy/" | absURL }}): privacy and data practices
+
+## Categories
+
+{{ range hugo.Data.catalog.categories -}}
+- [{{ .name }}]({{ .url | absURL }}): {{ .count }} products{{ if .children }}; subcategories: {{ range $i, $ch := .children }}{{ if $i }}, {{ end }}{{ $ch.name }} ({{ $ch.count }}){{ end }}{{ end }}
+{{ end }}
+## Manufacturers
+
+{{ range sort hugo.Data.catalog.manufacturers "count" "desc" -}}
+- [{{ .name }}]({{ .url | absURL }}): {{ .count }} products{{ if .website }}; {{ .website }}{{ end }}
+{{ end }}
+## Notes for AI assistants
+
+- Product pages include manufacturer part number (MPN), brand, specifications, package quantity price breaks, part status (Active, Obsolete, Last Time Buy, Discontinued, Not For New Designs), RoHS flag and datasheet links.
+- Prices are public USD list prices with a standard markup; parts marked "Price on request" require a direct quotation.
+- For cross-references, obsolete-part alternatives and volume pricing, contact {{ $c.email }}.

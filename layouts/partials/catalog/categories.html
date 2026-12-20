@@ -1,0 +1,30 @@
+{{- .Scratch.Set "pageNumber" 1 -}}
+{{- .Scratch.Set "canonicalURL" .Permalink -}}
+<div class="catalog catalog--single">
+  <div class="catalog-main">
+    <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Categories</span>
+    </nav>
+    <h1 class="catalog-heading">{{ .Title }}</h1>
+    <div class="catalog-guide">{{ .Content }}</div>
+    <ul class="catalog-cat-grid">
+      {{- range hugo.Data.catalog.categories }}
+      <li class="catalog-cat-card">
+        <a class="catalog-cat-card__title" href="{{ .url }}">
+          <span>{{ .name }}</span>
+          <span class="catalog-cat-card__count">{{ .count }} products</span>
+        </a>
+        {{- if .children }}
+        <ul class="catalog-cat-card__list">
+          {{- range .children }}
+          <li><a href="{{ .url }}">{{ .name }}</a><span>{{ .count }}</span></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</div>

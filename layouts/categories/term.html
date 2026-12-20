@@ -1,5 +1,0 @@
-{{ define "content" }}
-  {{ $pages := .Pages }}
-  {{ $pag := .Paginate $pages }}
-  {{ partial "catalog/layout.html" (dict "ctx" . "pag" $pag "items" $pages "facet" "categories" "heading" .Title "active" .Title "allURL" "/") }}
-{{ end }}

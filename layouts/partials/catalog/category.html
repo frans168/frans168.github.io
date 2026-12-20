@@ -1,0 +1,71 @@
+{{- $all := where site.RegularPages "Section" "products" -}}
+{{- $pages := where $all "Params.categoryL1Slug" .Params.l1Slug -}}
+{{- if eq (int .Params.level) 2 -}}
+  {{- $pages = where $pages "Params.categoryL2Slug" .Params.l2Slug -}}
+{{- end -}}
+{{- $pages = sort $pages "Title" -}}
+{{- $pag := .Paginate $pages -}}
+{{- .Scratch.Set "pageNumber" $pag.PageNumber -}}
+{{- .Scratch.Set "canonicalURL" (cond (gt $pag.PageNumber 1) (printf "%spage/%d/" .Permalink $pag.PageNumber) .Permalink) -}}
+<div class="catalog">
+  <div class="catalog-main">
+    <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ "/categories/" | relURL }}">Categories</a>
+      {{- if eq (int .Params.level) 2 }}
+      <span aria-hidden="true">/</span>
+      <a href="{{ printf "/categories/%s/" .Params.l1Slug }}">{{ .Params.l1Name }}</a>
+      {{- end }}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+    <h1 class="catalog-heading">{{ .Title }}</h1>
+    {{- if eq (int .Params.level) 1 }}
+      {{- with index (where hugo.Data.catalog.categories "slug" .Params.l1Slug) 0 }}
+        {{- if .children }}
+        <nav class="catalog-subcats" aria-label="Subcategories">
+          {{- range .children }}
+          <a class="catalog-chip" href="{{ .url }}">{{ .name }} <span class="catalog-subcats__count">{{ .count }}</span></a>
+          {{- end }}
+        </nav>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- if eq (int .Params.level) 2 }}
+    <div class="catalog-guide">{{ .Content }}</div>
+    {{- end }}
+    {{ partial "catalog/search.html" . }}
+    {{- if $pag.Pages }}
+    <div id="catalog-list" class="catalog-list">
+      {{- range $pag.Pages }}
+        {{ partial "catalog/card.html" (dict "page" .) }}
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="catalog-empty">No products found in this category.</p>
+    {{- end }}
+    <div id="catalog-results" class="catalog-list" hidden></div>
+    <p id="catalog-count" class="catalog-count" hidden></p>
+    <div id="catalog-pagination">
+      {{ partial "catalog/pagination.html" (dict "pag" $pag) }}
+    </div>
+    {{- if eq (int .Params.level) 1 }}
+    <div class="catalog-guide">{{ .Content }}</div>
+    {{- end }}
+    {{- with .Params.faqs }}
+    <section class="catalog-faq">
+      <h2>Frequently asked questions</h2>
+      {{- range . }}
+      <details class="catalog-faq__item">
+        <summary>{{ .q }}</summary>
+        <p>{{ .a }}</p>
+      </details>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+  <aside class="catalog-aside">
+    {{ partial "catalog/sidebar.html" (dict "ctx" .) }}
+  </aside>
+</div>

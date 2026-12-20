@@ -1,0 +1,11 @@
+{{- $app := resources.Get "js/app.js" -}}
+{{- $slice := slice $app -}}
+{{- if site.Params.options.showDarkMode -}}
+  {{- $darkModeTheme := site.Params.options.darkThemes -}}
+  {{- $darkMode := resources.Get "js/darkmode.js" | js.Build (dict "params" (dict "darkModeTheme" (site.Params.darkModeTheme | default "data-dark-mode"))) -}}
+  {{- $slice = $slice | append $darkMode -}}
+{{- end -}}
+{{- $main := $slice | resources.Concat "main.js" | minify | fingerprint "sha512" -}}
+<script src="{{ $main.RelPermalink }}" integrity="{{ $main.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- $catalog := resources.Get "js/catalog.js" | js.Build (dict "minify" true) | fingerprint -}}
+<script src="{{ $catalog.RelPermalink }}" integrity="{{ $catalog.Data.Integrity }}" defer></script>

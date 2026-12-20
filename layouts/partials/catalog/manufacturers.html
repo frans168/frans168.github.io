@@ -1,0 +1,39 @@
+{{- .Scratch.Set "pageNumber" 1 -}}
+{{- .Scratch.Set "canonicalURL" .Permalink -}}
+<div class="catalog catalog--single">
+  <div class="catalog-main">
+    <h1 class="sr-only">Connector and Interconnect Manufacturers</h1>
+    <div class="catalog-guide">{{ .Content }}</div>
+    <section class="catalog-mfr-featured">
+      <h2>Featured manufacturers</h2>
+      <div class="catalog-mfr-grid">
+        {{- range where hugo.Data.catalog.manufacturers "featured" true }}
+        {{- $m := . }}
+        <article class="catalog-mfr-card">
+          {{- with $m.logo }}
+          <a class="catalog-mfr-card__logo" href="{{ $m.url }}"><img src="{{ . }}" alt="{{ $m.name }} logo" loading="lazy" width="160" height="80"></a>
+          {{- end }}
+          <h3><a href="{{ $m.url }}">{{ $m.name }}</a></h3>
+          {{- with $m.description }}<p>{{ . }}</p>{{ end }}
+          <p class="catalog-mfr-card__meta">
+            <span>{{ $m.count }} products</span>
+            {{- with $m.website }}<span aria-hidden="true">&middot;</span><a href="{{ . }}" target="_blank" rel="noopener">Website</a>{{ end }}
+          </p>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+    <section class="catalog-mfr-all">
+      <h2>All manufacturers</h2>
+      <ul class="catalog-mfr-list">
+        {{- range sort hugo.Data.catalog.manufacturers "name" }}
+        <li>
+          <a href="{{ .url }}">{{ .name }}</a>
+          <span class="catalog-mfr-list__count">{{ .count }}</span>
+          {{- if .featured }}<span class="catalog-mfr-list__badge">Featured</span>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+  </div>
+</div>

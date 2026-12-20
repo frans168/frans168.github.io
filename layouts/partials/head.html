@@ -1,0 +1,88 @@
+{{- $page := . -}}
+{{- $pageNumber := 1 -}}
+{{- with .Scratch.Get "pageNumber" }}{{ $pageNumber = . }}{{ end -}}
+{{- $canonical := .Permalink -}}
+{{- with .Scratch.Get "canonicalURL" }}{{ $canonical = . }}{{ end -}}
+{{- $title := "" -}}
+{{- if .IsHome -}}
+  {{- $title = "Haite Electronics | Connectors & Interconnect Components Supplier" -}}
+{{- else if eq .Type "products" -}}
+  {{- $title = printf "%s | %s | Haite Electronics" .Title .Params.brand -}}
+{{- else if eq .Type "categories" -}}
+  {{- if .Params.level -}}
+    {{- if eq (int .Params.level) 1 -}}
+      {{- $title = printf "%s Connectors & Components | Haite Electronics" .Title -}}
+    {{- else -}}
+      {{- $title = printf "%s - %s | Haite Electronics" .Title .Params.l1Name -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $title = "Product Categories | Haite Electronics" -}}
+  {{- end -}}
+{{- else if eq .Type "manufacturers" -}}
+  {{- if .Params.mfrSlug -}}
+    {{- $title = printf "%s Connectors & Components | Haite Electronics" .Title -}}
+  {{- else -}}
+    {{- $title = "Connector Manufacturers Directory | Haite Electronics" -}}
+  {{- end -}}
+{{- else -}}
+  {{- $title = printf "%s | Haite Electronics" .Title -}}
+{{- end -}}
+{{- if gt $pageNumber 1 -}}
+  {{- $title = printf "%s (Page %d)" $title $pageNumber -}}
+{{- end -}}
+{{- $description := .Description -}}
+{{- if not $description }}{{ $description = site.Params.description }}{{ end -}}
+{{- if gt $pageNumber 1 }}{{ $description = printf "%s Page %d of the catalog listing." $description $pageNumber }}{{ end -}}
+{{- $ogImage := site.Params.avatarURL | default "/images/avatar.png" | absURL -}}
+{{- $ogImageAlt := printf "%s logo" site.Title -}}
+{{- if and (eq .Type "products") .Params.hasImage -}}
+  {{- $ogImage = .Params.image | absURL -}}
+  {{- $ogImageAlt = printf "%s product image" .Title -}}
+{{- end -}}
+{{- $robots := "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" -}}
+{{- if .Params.noindex }}{{ $robots = "noindex, follow" }}{{ end -}}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="Haite Electronics">
+  <meta name="robots" content="{{ $robots }}">
+  <link rel="canonical" href="{{ $canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ $canonical }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
+
+  {{- with site.Params.verification }}
+  {{- with .google }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+  {{- with .bing }}<meta name="msvalidate.01" content="{{ . }}">{{ end }}
+  {{- with .yandex }}<meta name="yandex-verification" content="{{ . }}">{{ end }}
+  {{- end }}
+
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ if eq .Type "products" }}product{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ $canonical }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:alt" content="{{ $ogImageAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
+
+  <link rel="icon" href="{{ site.Params.favicon | default "/images/avatar.png" | relURL }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ site.Params.favicon | default "/images/avatar.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  <meta name="theme-color" content="#ffffff">
+
+  {{- partial "schema.html" (dict "page" . "canon" $canonical "title" $title "desc" $description) }}
+
+  {{- if site.Params.options.showDarkMode }}
+  {{- $darkModeInit := resources.Get "js/darkmode-init.js" | js.Build | minify -}}
+  <script>{{ $darkModeInit.Content | safeJS }}</script>
+  {{- end }}
+
+  {{- $styles := resources.Get "/scss/app.scss" | toCSS (dict "targetPath" "css/main.css") | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous" media="screen">
+</head>

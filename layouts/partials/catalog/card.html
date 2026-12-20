@@ -1,26 +1,32 @@
 {{- $p := .page -}}
-{{- $img := partial "catalog/image-src.html" $p.Params.image -}}
+{{- $img := $p.Params.imageCard | default "" -}}
 <article class="catalog-card">
   <a class="catalog-card__media" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
-    {{- with $img -}}
-      <img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy" width="480" height="360">
+    {{- if and $p.Params.hasImage $img -}}
+      <img src="{{ $img }}" alt="{{ $p.Title }}" loading="lazy" width="480" height="360">
     {{- else -}}
       <span class="catalog-card__placeholder">{{ substr $p.Title 0 1 }}</span>
     {{- end -}}
   </a>
   <div class="catalog-card__body">
     <h2 class="catalog-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
-    {{- with $p.Summary | plainify }}
+    {{- with $p.Params.shortDescription }}
     <p class="catalog-card__summary">{{ . }}</p>
     {{- end }}
-    {{- $cats := $p.GetTerms "categories" -}}
-    {{- $sups := $p.GetTerms "suppliers" -}}
-    {{- if or $cats $sups }}
     <div class="catalog-card__chips">
-      {{- range first 1 $cats }}<a class="catalog-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
-      {{- range first 1 $sups }}<a class="catalog-chip catalog-chip--supplier" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+      {{- with $p.Params.categoryL2 }}
+      <a class="catalog-chip" href="{{ $p.Params.categoryL2Url }}">{{ . }}</a>
+      {{- end }}
+      {{- with $p.Params.brand }}
+      <a class="catalog-chip catalog-chip--supplier" href="{{ printf "/manufacturers/%s/" $p.Params.supplierSlug }}">{{ . }}</a>
+      {{- end }}
     </div>
-    {{- end }}
+    <div class="catalog-card__meta">
+      <span class="catalog-price">{{ if $p.Params.priceOnRequest }}Price on request{{ else }}{{ $p.Params.unitPriceDisplay }}{{ end }}</span>
+      {{- if $p.Params.stock }}
+      <span class="catalog-stock">{{ $p.Params.stockDisplay }} in stock</span>
+      {{- end }}
+    </div>
     <div class="catalog-card__actions">
       {{ partial "catalog/contact.html" (dict "page" $p "style" "compact") }}
     </div>
