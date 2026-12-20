@@ -737,6 +737,7 @@ console.log(`Wrote ${manufacturersData.length} manufacturer pages (${manufacture
 const searchItems = products.map((p) => ({
   t: p.title,
   u: `/products/${p.slug}/`,
+  p: p.mpn,
   s: p.shortDescription,
   i: p.imageCard,
   c: p.categoryL2 || p.categoryL1,

@@ -131,6 +131,7 @@ check('search index exists', exists('static/search/index.json'));
 if (exists('static/search/index.json')) {
   const idx = JSON.parse(read('static/search/index.json'));
   check('search index 7,051 items', Array.isArray(idx.items) && idx.items.length === 7051, `got ${idx.items?.length}`);
+  check('search index has MPN for every item', Array.isArray(idx.items) && idx.items.every((it) => typeof it.p === 'string' && it.p.length > 0));
 }
 check('llms.txt template generated from baseURL', exists('layouts/index.llms.txt'));
 const imgMain = countFiles('static/images/products', (p) => /-900\.webp$/.test(p));
@@ -375,7 +376,7 @@ if (searchIdxRaw) {
   try {
     const si = JSON.parse(searchIdxRaw);
     check('published search index 7,051 items', Array.isArray(si.items) && si.items.length === 7051);
-    check('search index fields include title/url/category/manufacturer', si.items?.[0]?.t && si.items?.[0]?.u && si.items?.[0]?.c && si.items?.[0]?.m);
+    check('search index fields include title/url/MPN/category/manufacturer', si.items?.[0]?.t && si.items?.[0]?.u && si.items?.[0]?.p && si.items?.[0]?.c && si.items?.[0]?.m);
   } catch (e) {
     check('published search index valid JSON', false, e.message);
   }
