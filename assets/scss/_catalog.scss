@@ -1,3 +1,10 @@
+// Header: align the left edge with the catalog content column
+.navigation {
+  max-width: 96rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 // Catalog: product grid, cards, facet sidebar, pagination, detail, about, contact
 
 .catalog,

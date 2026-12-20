@@ -8,7 +8,9 @@
 {{- $sideHeading := cond (eq $facet "categories") "Categories" "Suppliers" -}}
 <div class="catalog">
   <div class="catalog-main">
+    {{- if not (or $ctx.IsHome (eq $ctx.Section "manufacturers")) }}
     <h1 class="catalog-heading">{{ $heading }}</h1>
+    {{- end }}
     {{ partial "catalog/search.html" (dict "ctx" $ctx "items" $items) }}
     {{- if $pag.Pages }}
     <div id="catalog-list" class="catalog-list">
