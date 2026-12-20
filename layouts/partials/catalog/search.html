@@ -5,7 +5,7 @@
   {{- $idx = $idx | append (dict
     "t" .Title
     "u" .RelPermalink
-    "s" (.Params.summary | default "")
+    "s" (.Summary | plainify | default "")
     "i" (.Params.image | default "")
     "c" (delimit (.Params.categories | default slice) ", ")
     "m" (delimit (.Params.suppliers | default slice) ", ")) -}}

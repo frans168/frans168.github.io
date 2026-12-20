@@ -1,0 +1,57 @@
+{{ define "content" }}
+{{- $c := site.Params.contact -}}
+<article class="about-page">
+  <h1>{{ .Title }}</h1>
+  <section class="about-intro">{{ .Content }}</section>
+
+  {{- with $c }}
+  <section class="about-contact">
+    <h2>Contact Us</h2>
+    <div class="about-contact__grid">
+      <div class="about-contact__card about-contact__card--wide">
+        <h3>Company Address</h3>
+        <p>{{ .address }}</p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Tel / Hotline</h3>
+        <p><a href="tel:{{ replaceRE `[^0-9+]` "" .hotline }}">{{ .hotline }}</a></p>
+        {{- if and .office (ne .office .hotline) }}
+        <p><span class="about-contact__label">Office:</span> <a href="tel:{{ replaceRE `[^0-9+]` "" .office }}">{{ .office }}</a></p>
+        {{- end }}
+      </div>
+      <div class="about-contact__card">
+        <h3>Contact Person</h3>
+        <p>{{ .person }}</p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Email</h3>
+        <p><a href="mailto:{{ .email }}">{{ .email }}</a></p>
+      </div>
+      <div class="about-contact__card">
+        <h3>WhatsApp</h3>
+        {{- $wa := replaceRE `[^0-9]` "" .whatsapp }}
+        <p><a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener noreferrer">+{{ $wa }}</a></p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Telegram</h3>
+        {{- $tg := replace .telegram "@" "" }}
+        <p><a href="https://t.me/{{ $tg }}" target="_blank" rel="noopener noreferrer">@{{ $tg }}</a></p>
+      </div>
+      <div class="about-contact__card">
+        <h3>Skype</h3>
+        <p><a href="skype:{{ .skype }}?chat">{{ .skype }}</a></p>
+      </div>
+      <div class="about-contact__card">
+        <h3>VK</h3>
+        <p><a href="{{ .vk }}" target="_blank" rel="noopener noreferrer">VK Community</a></p>
+      </div>
+    </div>
+    <div class="about-cta">
+      <a class="about-cta__btn" href="mailto:{{ .email }}">Send us a message</a>
+      <a class="about-cta__btn" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      <a class="about-cta__btn" href="https://t.me/{{ $tg }}" target="_blank" rel="noopener noreferrer">Chat on Telegram</a>
+    </div>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

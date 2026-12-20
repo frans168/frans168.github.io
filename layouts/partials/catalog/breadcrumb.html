@@ -1,0 +1,11 @@
+{{- $ctx := .ctx -}}
+<nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relURL }}">Home</a>
+  {{- with $ctx.GetTerms "categories" -}}
+    {{- $t := index . 0 -}}
+    <span aria-hidden="true">/</span>
+    <a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>
+  {{- end -}}
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ $ctx.Title }}</span>
+</nav>
