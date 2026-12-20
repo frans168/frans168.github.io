@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
+const siteBase = (fs.readFileSync(path.join(root, 'hugo.toml'), 'utf8').match(/^baseURL\s*=\s*['"]([^'"]+)['"]/m) || [])[1] || '';
 const failures = [];
 let passed = 0;
 
@@ -102,7 +103,7 @@ function checkCommonHead(name, html, opts = {}) {
   check(`${name}: title no Ladder@`, !html.includes('Ladder@'));
   check(`${name}: description present and no Ladder@`, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i.test(html) && !html.includes('Ladder@'));
   const canon = canonical(html);
-  check(`${name}: canonical present`, canon.startsWith('https://example.org/'), canon);
+  check(`${name}: canonical present`, canon.startsWith(siteBase), canon);
   check(`${name}: robots meta present`, /<meta[^>]+name=["']robots["']/i.test(html));
   check(`${name}: og:title present`, /<meta[^>]+property=["']og:title["']/i.test(html));
   check(`${name}: twitter card present`, /<meta[^>]+name=["']twitter:card["']/i.test(html));
@@ -187,7 +188,7 @@ const home2 = readPub('page/2/index.html');
 check('home page 2 exists', !!home2);
 if (home2) {
   checkCommonHead('home page 2', home2);
-  check('home page 2: self canonical /page/2/', canonical(home2) === 'https://example.org/page/2/', canonical(home2));
+  check('home page 2: self canonical /page/2/', canonical(home2) === siteBase + 'page/2/', canonical(home2));
   check('home page 2: title has Page 2', /Page 2/i.test(home2.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''));
 }
 
@@ -199,7 +200,7 @@ if (prod) {
   const ptitle = prod.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '';
   check('product: title has MPN, brand & site', /738W-X2\/01/.test(ptitle) && /Qualtek/.test(ptitle) && /Hitech Electronics Components/.test(ptitle), ptitle);
   const pcanon = canonical(prod);
-  check('product: canonical is self', pcanon === 'https://example.org/products/738w-x2-01-1164208/', pcanon);
+  check('product: canonical is self', pcanon === siteBase + 'products/738w-x2-01-1164208/', pcanon);
   check('product: og:type product', /<meta[^>]+property=["']og:type["'][^>]+content=["']product["']/i.test(prod));
   check('product: og:image product image', /<meta[^>]+property=["']og:image["'][^>]+content=["'][^"']*\/images\/products\/1164208-900\.webp["']/i.test(prod));
   check('product: twitter card large image', /<meta[^>]+name=["']twitter:card["'][^>]+content=["']summary_large_image["']/i.test(prod));
@@ -217,7 +218,7 @@ if (prod) {
   const pg = flattenGraph(jsonLd(prod));
   const productNode = pg.find((n) => n['@type'] === 'Product');
   check('product: JSON-LD Product present', !!productNode);
-  check('product: Product url canonical', productNode?.url === 'https://example.org/products/738w-x2-01-1164208/', productNode?.url);
+  check('product: Product url canonical', productNode?.url === siteBase + 'products/738w-x2-01-1164208/', productNode?.url);
   check('product: Product brand Qualtek', productNode?.brand?.name === 'Qualtek' || productNode?.brand === 'Qualtek');
   check('product: Product offers price 1.63 USD', productNode?.offers?.price === '1.63' && productNode?.offers?.priceCurrency === 'USD', JSON.stringify(productNode?.offers));
   check('product: Product Offer InStock', /InStock$/.test(productNode?.offers?.availability || ''), productNode?.offers?.availability);
@@ -281,7 +282,7 @@ check('L1 category page exists', !!catL1);
 if (catL1) {
   checkCommonHead('L1 Terminal Blocks', catL1);
   check('L1: visible H1 Terminal Blocks', /<h1[^>]*class="[^"]*catalog-heading[^"]*"[^>]*>Terminal Blocks<\/h1>/.test(catL1));
-  check('L1: canonical self', canonical(catL1) === 'https://example.org/categories/terminal-blocks/', canonical(catL1));
+  check('L1: canonical self', canonical(catL1) === siteBase + 'categories/terminal-blocks/', canonical(catL1));
   check('L1: 24 product cards page 1', countCards(catL1) === 24, `got ${countCards(catL1)}`);
   check('L1: pagination present', /page\/2\/?/.test(catL1));
   check('L1: subcategory links present', /href="\/categories\/terminal-blocks\/terminal-block-contacts\/"/.test(catL1));
@@ -324,7 +325,7 @@ if (mfrPage) {
   check('manufacturer page: H1 visible', /<h1[^>]*class="[^"]*catalog-heading[^"]*"[^>]*>[\s\S]*?TE Connectivity AMP Connectors/i.test(mfrPage));
   check('manufacturer page: 24 cards', countCards(mfrPage) === 24, `got ${countCards(mfrPage)}`);
   check('manufacturer page: pagination', /page\/2\/?/.test(mfrPage));
-  check('manufacturer page: canonical self', canonical(mfrPage) === 'https://example.org/manufacturers/te-connectivity-amp-connectors/', canonical(mfrPage));
+  check('manufacturer page: canonical self', canonical(mfrPage) === siteBase + 'manufacturers/te-connectivity-amp-connectors/', canonical(mfrPage));
   check('manufacturer page: JSON-LD CollectionPage', flattenGraph(jsonLd(mfrPage)).some((n) => n['@type'] === 'CollectionPage'));
   check('manufacturer page: featured description/website', /te\.com|TE Connectivity/i.test(mfrPage));
 }
@@ -356,7 +357,7 @@ if (privacy) {
 const robots = readPub('robots.txt');
 check('robots.txt exists', !!robots);
 if (robots) {
-  check('robots: Sitemap absolute', /Sitemap:\s*https:\/\/example\.org\/sitemap\.xml/.test(robots), robots.slice(0, 300));
+  check('robots: Sitemap absolute', robots.includes('Sitemap: ' + siteBase + 'sitemap.xml'), robots.slice(0, 300));
   for (const bot of ['Googlebot', 'Bingbot', 'YandexBot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot']) {
     check(`robots: allows ${bot}`, new RegExp(`User-agent:\\s*${bot}[\\s\\S]*?Allow:\\s*\\/`, 'i').test(robots));
   }
@@ -365,11 +366,11 @@ const sitemap = readPub('sitemap.xml');
 check('sitemap.xml exists', !!sitemap);
 if (sitemap) {
   const allLocs = locs(sitemap);
-  check('sitemap: all URLs use baseURL', allLocs.length > 1000 && allLocs.every((u) => u.startsWith('https://example.org/')), `count ${allLocs.length}`);
+  check('sitemap: all URLs use baseURL', allLocs.length > 1000 && allLocs.every((u) => u.startsWith(siteBase)), `count ${allLocs.length}`);
   check('sitemap: ~7375 URLs', allLocs.length >= 7300 && allLocs.length <= 7450, `got ${allLocs.length}`);
-  check('sitemap: includes sample product', allLocs.includes('https://example.org/products/738w-x2-01-1164208/'));
-  check('sitemap: includes L1 & L2 categories', allLocs.includes('https://example.org/categories/terminal-blocks/') && allLocs.includes('https://example.org/categories/terminal-blocks/specialized/'));
-  check('sitemap: excludes singleton noindex manufacturer', !allLocs.includes('https://example.org/manufacturers/amphenol-times-microwave-systems/'));
+  check('sitemap: includes sample product', allLocs.includes(siteBase + 'products/738w-x2-01-1164208/'));
+  check('sitemap: includes L1 & L2 categories', allLocs.includes(siteBase + 'categories/terminal-blocks/') && allLocs.includes(siteBase + 'categories/terminal-blocks/specialized/'));
+  check('sitemap: excludes singleton noindex manufacturer', !allLocs.includes(siteBase + 'manufacturers/amphenol-times-microwave-systems/'));
   check('sitemap: excludes paginated pages', !allLocs.some((u) => /\/page\/\d+\//.test(u)));
   check('sitemap: excludes demo pages', !allLocs.some((u) => /led-flood-light-100w|\/blog\/|\/tags\/|\/guestbook\/|\/archives\//.test(u)));
 }

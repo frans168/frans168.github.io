@@ -36,7 +36,7 @@ jobs:
           echo "/tmp/dart-sass" >> "$GITHUB_PATH"
 
       - name: Build site
-        run: hugo --cleanDestinationDir --baseURL "https://frans168.github.io/"
+        run: hugo --cleanDestinationDir
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

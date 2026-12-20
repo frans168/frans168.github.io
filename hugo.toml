@@ -1,6 +1,5 @@
-﻿# Replace with the production domain before launch.
-# All canonical, sitemap, RSS, robots and llms.txt URLs are derived from baseURL.
-baseURL = 'https://example.org/'
+﻿# Production domain. All canonical, sitemap, RSS, robots and llms.txt URLs are derived from baseURL.
+baseURL = 'https://fafa-mall.com/'
 defaultContentLanguage = 'en'
 locale = 'en-us'
 timeZone = 'Asia/Shanghai'
