@@ -14,12 +14,14 @@
       </div>
       <div class="about-contact__card">
         <h3>Phone / WhatsApp</h3>
-        <p>{{ .hotline }}</p>
+        {{- $tel := .hotline | replaceRE `[^0-9+]` "" }}
+        <p>Phone: <a href="tel:{{ $tel }}">{{ .hotline }}</a></p>
+        <p>WhatsApp: <a href="https://wa.me/{{ .whatsapp }}" target="_blank" rel="noopener noreferrer">+{{ .whatsapp }}</a></p>
       </div>
       <div class="about-contact__card">
         <h3>Telegram / Skype</h3>
-        <p>Telegram: {{ .telegram }}</p>
-        <p>Skype: {{ .skype }}</p>
+        <p>Telegram: <a href="https://t.me/{{ .telegram }}" target="_blank" rel="noopener noreferrer">@{{ .telegram }}</a></p>
+        <p>Skype: <a href="skype:{{ .skype }}?chat">{{ .skype }}</a></p>
       </div>
       <div class="about-contact__card about-contact__card--wide">
         <h3>Office address</h3>

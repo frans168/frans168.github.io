@@ -339,6 +339,9 @@ if (about) {
   check('about: company/contact content', /Hitech Electronics Components/.test(about) && /sales@componentsindustry\.com/.test(about) && /Hong Kong|LUCKY COMMERCIAL CENTRE/i.test(about));
   check('about: Asia/Europe market mention or connector positioning', /connector|interconnect/i.test(about));
   check('about: privacy link', /Privacy Policy/.test(about));
+  check('about: Telegram link clickable', /href="https:\/\/t\.me\/http4629163171hitech"/.test(about));
+  check('about: WhatsApp link clickable', /href="https:\/\/wa\.me\/8618902847824"/.test(about));
+  check('about: Skype link clickable', /href="skype:Jambyzhang\?chat"/.test(about));
 }
 const privacy = readPub('privacy/index.html');
 check('privacy page exists', !!privacy);

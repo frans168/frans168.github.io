@@ -26,9 +26,10 @@ Unit prices and quantity price breaks are shown publicly in USD on each product 
 ## Contact
 
 - Email: [sales@componentsindustry.com](mailto:sales@componentsindustry.com)
-- Phone / WhatsApp: +86-13682461049
-- Telegram: @http4629163171hitech
-- Skype: Jambyzhang
+- Phone: [+86-13682461049](tel:+8613682461049)
+- WhatsApp: [+8618902847824](https://wa.me/8618902847824)
+- Telegram: [@http4629163171hitech](https://t.me/http4629163171hitech)
+- Skype: [Jambyzhang](skype:Jambyzhang?chat)
 - Address: RM 1904A, 19/F., LUCKY COMMERCIAL CENTRE, NO. 103 DES VOEUX ROAD WEST, HONG KONG.
 
 Read our [Privacy Policy](/privacy/) to learn how we handle contact and quotation data.
